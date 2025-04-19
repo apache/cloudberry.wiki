@@ -41,8 +41,8 @@ Assigning a Release Manager (RM) is a critical step in orchestrating a successfu
 
 - **Coordinate Release Activities**: Oversee the preparation, packaging, and distribution of the release artifacts.
 - **Ensure Compliance**: Verify that all release components adhere to ASF licensing and distribution policies.
-- **Facilitate Communication**: Act as the liaison between the development community and the Project Management Committee (PMC), providing updates and addressing concerns.
-- **Manage Voting Process**: Initiate and manage the voting process for the release, ensuring that all necessary approvals are obtained.
+- **Facilitate Communication**: Act as the liaison between the development community and the PPMC, providing updates and addressing concerns.
+- **Manage Voting Process**: Initiate and manage the voting process for the release, ensuring that all necessary approvals are obtained from the PPMC and IPMC.
 - **Handle Release Artifacts**: Sign the release artifacts and upload them to the appropriate ASF distribution channels.
 
 #### Selecting a Release Manager
