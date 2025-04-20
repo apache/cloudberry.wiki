@@ -138,7 +138,29 @@ By thoroughly verifying licensing and dependencies, the project upholds ASF stan
 
 ### 6. Prepare Release Notes
 
-*Content coming soon.*
+Release notes provide users and contributors with a summary of the changes, enhancements, and fixes included in the new release. They serve as an essential communication tool, highlighting the evolution of the project and informing stakeholders of important updates.
+
+#### Compile Notable Changes
+
+- **New Features**: List significant features added since the previous release.
+- **Enhancements**: Describe improvements made to existing functionalities.
+- **Bug Fixes**: Summarize resolved issues and defects.
+- **Deprecations and Removals**: Note any deprecated features or APIs, and provide guidance on alternatives.
+
+#### Structure the Release Notes
+
+- **Introduction**: Provide a brief overview of the release, including its purpose and scope.
+- **Change Log**: Present a categorized list of changes, grouped by type (e.g., Features, Bug Fixes).
+- **Upgrade Instructions**: Offer guidance on how to upgrade from previous versions, including any necessary steps or precautions.
+- **Acknowledgments**: Recognize contributors who have played a significant role in the release.
+
+#### Best Practices
+
+- **Clarity and Conciseness**: Write clear and concise descriptions to ensure readability.
+- **Consistency**: Maintain a consistent format and style across releases.
+- **Accessibility**: Publish the release notes in accessible locations, such as the project's website, repository, and mailing lists.
+
+By preparing comprehensive and well-structured release notes, the project enhances transparency and facilitates user adoption of the new release.
 
 ---
 
