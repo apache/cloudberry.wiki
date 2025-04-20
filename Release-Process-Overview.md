@@ -131,6 +131,7 @@ Ensuring that all code and dependencies comply with ASF licensing policies is a 
 - **LICENSE File**: Ensure the LICENSE file accurately reflects the project's licensing terms and includes all necessary notices.
 - **NOTICE File**: Update the NOTICE file to include attributions for bundled third-party components, as required.
 - **Third-Party Notices**: If applicable, include a separate file detailing third-party notices and attributions.
+- **DISCLAIMER File**: All source releases must include a `DISCLAIMER` or `DISCLAIMER-WIP` file to indicate the project's incubation status, as required by the ASF Incubator policy.
 
 By thoroughly verifying licensing and dependencies, the project upholds ASF standards and fosters trust within the community.
 
@@ -182,16 +183,13 @@ For example, version `2.0.0` indicates a major release with potential breaking c
 
 2. **Update Configuration Files**:
    - Modify the version number in `configure.ac`:
-
      ```bash
      AC_INIT([Cloudberry Database], [2.0.0], [info@cloudberrydb.org], [], [https://www.cloudberrydb.org/])
      ```
-
    - Update the `VERSION` file, if present, with the new version number.
 
 3. **Regenerate Configuration Scripts**:
    After updating `configure.ac`, regenerate the `configure` script:
-
    ```bash
    autoreconf -i
    ```
@@ -204,10 +202,9 @@ For example, version `2.0.0` indicates a major release with potential breaking c
 
 5. **Tag the Release**:
    Create an annotated tag for the release:
-
    ```bash
-   git tag -a v2.0.0 -m "Apache Cloudberry (Incubating) 2.0.0 Release"
-   git push origin v2.0.0
+   git tag -a v2.0.0-incubating -m "Apache Cloudberry (Incubating) 2.0.0 Release"
+   git push origin v2.0.0-incubating
    ```
 
 #### Best Practices
@@ -215,6 +212,7 @@ For example, version `2.0.0` indicates a major release with potential breaking c
 - **Consistency**: Ensure all references to the version number across documentation and configuration files are updated.
 - **Pre-release Identifiers**: For alpha, beta, or release candidates, append identifiers like `-alpha`, `-beta`, or `-rc` (e.g., `2.0.0-rc1`).
 - **Post-Release**: After the release, increment the version number in the development branch to the next snapshot (e.g., `2.1.0-SNAPSHOT`) to indicate ongoing development.
+- **Incubating Labeling**: All artifact filenames must include the word `incubating` (e.g., `apache-cloudberry-incubating-2.0.0-src.tar.gz`).
 
 By adhering to these practices, Apache Cloudberry maintains clear versioning, aiding users and contributors in understanding the progression and compatibility of releases.
 
@@ -287,7 +285,7 @@ By actively involving the community in testing, the project benefits from divers
 
 ### 10. Voting Process
 
-The voting process is a critical step in the Apache release cycle, ensuring that the release candidate has been thoroughly reviewed and approved by the community. This process involves a formal vote by the Podling Project Management Committee (PPMC) and the Incubator Project Management Committee (IPMC) for incubating projects.
+The voting process is a critical step in the Apache release cycle, ensuring that the release candidate has been thoroughly reviewed and approved by the community. This process involves a formal vote by the Podling Project Management Committee (PPMC) and subsequently the Incubator Project Management Committee (IPMC), which holds binding authority during incubation.
 
 #### Initiating the Vote
 
@@ -303,8 +301,11 @@ The voting process is a critical step in the Apache release cycle, ensuring that
   - `+1`: Approve the release.
   - `+0`: No opinion.
   - `-1`: Disapprove the release (must include a technical justification).
-- **Binding Votes**: Only votes from PPMC and IPMC members are binding. However, non-binding votes from the community are encouraged and provide valuable feedback.
-- **Vote Outcome**: For the release to be approved:
+- **Binding Votes**:
+  - In the first phase, only PPMC members' votes are binding.
+  - If the PPMC vote passes, the RM must start a second vote on `general@incubator.apache.org`.
+  - In the second phase, only votes from IPMC members are binding.
+- **Vote Outcome**:
   - At least three binding `+1` votes are required.
   - The number of binding `+1` votes must exceed the number of binding `-1` votes.
   - Releases cannot be vetoed; however, significant issues raised during the vote may lead to the cancellation of the release candidate.
