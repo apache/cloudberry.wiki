@@ -166,7 +166,57 @@ By preparing comprehensive and well-structured release notes, the project enhanc
 
 ### 7. Set Version Numbers
 
-*Content coming soon.*
+Proper versioning is essential for tracking releases, ensuring compatibility, and communicating changes to users. Apache Cloudberry (Incubating) follows Semantic Versioning (SemVer) to maintain consistency and clarity.
+
+#### Semantic Versioning Format
+
+- **Major**: Increments for incompatible API changes.
+- **Minor**: Increments for added functionality in a backward-compatible manner.
+- **Patch**: Increments for backward-compatible bug fixes.
+
+For example, version `2.0.0` indicates a major release with potential breaking changes.
+
+#### Updating Version Numbers
+
+1. **Determine the Next Version**: Based on the nature of changes, decide whether to increment the major, minor, or patch version.
+
+2. **Update Configuration Files**:
+   - Modify the version number in `configure.ac`:
+
+     ```bash
+     AC_INIT([Cloudberry Database], [2.0.0], [info@cloudberrydb.org], [], [https://www.cloudberrydb.org/])
+     ```
+
+   - Update the `VERSION` file, if present, with the new version number.
+
+3. **Regenerate Configuration Scripts**:
+   After updating `configure.ac`, regenerate the `configure` script:
+
+   ```bash
+   autoreconf -i
+   ```
+
+4. **Commit Changes**:
+   ```bash
+   git add configure.ac VERSION configure
+   git commit -m "Set version number to 2.0.0 for upcoming release"
+   ```
+
+5. **Tag the Release**:
+   Create an annotated tag for the release:
+
+   ```bash
+   git tag -a v2.0.0 -m "Apache Cloudberry (Incubating) 2.0.0 Release"
+   git push origin v2.0.0
+   ```
+
+#### Best Practices
+
+- **Consistency**: Ensure all references to the version number across documentation and configuration files are updated.
+- **Pre-release Identifiers**: For alpha, beta, or release candidates, append identifiers like `-alpha`, `-beta`, or `-rc` (e.g., `2.0.0-rc1`).
+- **Post-Release**: After the release, increment the version number in the development branch to the next snapshot (e.g., `2.1.0-SNAPSHOT`) to indicate ongoing development.
+
+By adhering to these practices, Apache Cloudberry maintains clear versioning, aiding users and contributors in understanding the progression and compatibility of releases.
 
 ---
 
