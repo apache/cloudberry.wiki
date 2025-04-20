@@ -112,7 +112,27 @@ By thoroughly updating documentation, the project ensures that users and contrib
 
 ### 5. Verify Licensing and Dependencies
 
-*Content coming soon.*
+Ensuring that all code and dependencies comply with ASF licensing policies is a critical step in the release process. This verification helps maintain the project's integrity and legal standing.
+
+#### Review Project Dependencies
+
+- **Audit Dependencies**: Compile a list of all project dependencies, including direct and transitive ones.
+- **License Compatibility**: Verify that each dependency's license is compatible with the Apache License 2.0.
+- **Update or Replace**: For any dependencies with incompatible licenses, consider updating to a compatible version or replacing them with alternatives.
+
+#### Run Apache RAT (Release Audit Tool)
+
+- **Execute RAT**: Use the Apache RAT tool to scan the codebase for license compliance.
+- **Identify Issues**: Review the RAT report to identify files lacking proper license headers or containing incompatible licenses.
+- **Remediate Findings**: Add missing license headers and address any other issues highlighted by the RAT report.
+
+#### Update Licensing Documentation
+
+- **LICENSE File**: Ensure the LICENSE file accurately reflects the project's licensing terms and includes all necessary notices.
+- **NOTICE File**: Update the NOTICE file to include attributions for bundled third-party components, as required.
+- **Third-Party Notices**: If applicable, include a separate file detailing third-party notices and attributions.
+
+By thoroughly verifying licensing and dependencies, the project upholds ASF standards and fosters trust within the community.
 
 ---
 
