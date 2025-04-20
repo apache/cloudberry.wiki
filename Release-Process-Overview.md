@@ -166,28 +166,28 @@ By preparing comprehensive and well-structured release notes, the project enhanc
 
 ### 7. Set Version Numbers
 
-Proper versioning is essential for tracking releases, ensuring compatibility, and communicating changes to users. Apache Cloudberry (Incubating) follows Semantic Versioning (SemVer) to maintain consistency and clarity.
+Proper versioning is essential for tracking releases, ensuring compatibility, and communicating changes to users. Apache Cloudberry (Incubating) follows Semantic Versioning (SemVer) to maintain consistency and clarity.
 
 #### Semantic Versioning Format
 
 - **Major**: Increments for incompatible API changes.
 - **Minor**: Increments for added functionality in a backward-compatible manner.
-- **Patch**: Increments for backward-compatible bug fixes.
+- **Patch**: Increments for backward-compatible bug fixes.
 
-For example, version `2.0.0` indicates a major release with potential breaking changes.
+For example, version `2.0.0` indicates a major release with potential breaking changes.
 
 #### Updating Version Numbers
 
-1. **Determine the Next Version**: Based on the nature of changes, decide whether to increment the major, minor, or patch version.
+1. **Determine the Next Version**: Based on the nature of changes, decide whether to increment the major, minor, or patch version.
 
 2. **Update Configuration Files**:
-   - Modify the version number in `configure.ac`:
+   - Modify the version number in `configure.ac`:
 
      ```bash
      AC_INIT([Cloudberry Database], [2.0.0], [info@cloudberrydb.org], [], [https://www.cloudberrydb.org/])
      ```
 
-   - Update the `VERSION` file, if present, with the new version number.
+   - Update the `VERSION` file, if present, with the new version number.
 
 3. **Regenerate Configuration Scripts**:
    After updating `configure.ac`, regenerate the `configure` script:
@@ -214,15 +214,35 @@ For example, version `2.0.0` indicates a major release with potential breaking c
 
 - **Consistency**: Ensure all references to the version number across documentation and configuration files are updated.
 - **Pre-release Identifiers**: For alpha, beta, or release candidates, append identifiers like `-alpha`, `-beta`, or `-rc` (e.g., `2.0.0-rc1`).
-- **Post-Release**: After the release, increment the version number in the development branch to the next snapshot (e.g., `2.1.0-SNAPSHOT`) to indicate ongoing development.
+- **Post-Release**: After the release, increment the version number in the development branch to the next snapshot (e.g., `2.1.0-SNAPSHOT`) to indicate ongoing development.
 
 By adhering to these practices, Apache Cloudberry maintains clear versioning, aiding users and contributors in understanding the progression and compatibility of releases.
 
 ---
 
-## Release Candidate Creation
+### 8. Release Candidate Creation
 
-*Content coming soon.*
+Creating a Release Candidate (RC) is a crucial step in the Apache release process. It involves preparing a version of the software that is intended for final testing and verification before the official release.
+
+#### Steps to Create a Release Candidate
+
+1. **Prepare the Release Artifacts**:
+   - Ensure that the codebase is stable and all tests pass.
+   - Generate the source release package, ensuring it includes all necessary files and documentation.
+   - Sign the release artifacts using your Apache GPG key.
+
+2. **Upload to the Development Repository**:
+   - Upload the signed release artifacts to the project's development area on `https://dist.apache.org/repos/dist/dev/`
+
+3. **Announce the Release Candidate**:
+   - Send an email to the project's development mailing list announcing the availability of the RC.
+   - Include details about the RC, such as version number, changes since the last release, and instructions for testing.
+
+4. **Initiate the Voting Process**:
+   - Start a [VOTE] thread on the development mailing list to gather feedback and approval from the community.
+   - The voting period should last at least 72 hours.
+
+By following these steps, the project ensures that the release candidate is thoroughly vetted and ready for the final release.
 
 ---
 
