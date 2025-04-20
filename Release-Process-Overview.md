@@ -285,9 +285,38 @@ By actively involving the community in testing, the project benefits from divers
 
 ---
 
-## Voting Process
+### 10. Voting Process
 
-*Content coming soon.*
+The voting process is a critical step in the Apache release cycle, ensuring that the release candidate has been thoroughly reviewed and approved by the community. This process involves a formal vote by the Podling Project Management Committee (PPMC) and the Incubator Project Management Committee (IPMC) for incubating projects.
+
+#### Initiating the Vote
+
+- **Call for Vote**: The Release Manager sends an email to the project's development mailing list with the subject line `[VOTE] Release Apache Cloudberry (Incubating) x.y.z`. This email should include:
+  - Links to the release artifacts.
+  - Instructions for verifying the release.
+  - The duration of the voting period (minimum of 72 hours).
+
+#### Voting Guidelines
+
+- **Voting Period**: The vote must remain open for at least 72 hours to allow all community members to participate, regardless of their time zone.
+- **Vote Types**:
+  - `+1`: Approve the release.
+  - `+0`: No opinion.
+  - `-1`: Disapprove the release (must include a technical justification).
+- **Binding Votes**: Only votes from PPMC and IPMC members are binding. However, non-binding votes from the community are encouraged and provide valuable feedback.
+- **Vote Outcome**: For the release to be approved:
+  - At least three binding `+1` votes are required.
+  - The number of binding `+1` votes must exceed the number of binding `-1` votes.
+  - Releases cannot be vetoed; however, significant issues raised during the vote may lead to the cancellation of the release candidate.
+
+#### Concluding the Vote
+
+- **Announce Results**: After the voting period concludes, the Release Manager sends an email to the development mailing list with the subject line `[VOTE][RESULT] Release Apache Cloudberry (Incubating) x.y.z`. This email should summarize the voting results, including:
+  - The number of `+1`, `+0`, and `-1` votes.
+  - Identification of binding votes.
+  - Any issues raised during the voting process.
+
+By following this structured voting process, the project ensures that each release is vetted and approved by the community, maintaining the integrity and quality of the software.
 
 ---
 
