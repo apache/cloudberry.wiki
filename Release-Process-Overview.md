@@ -320,6 +320,40 @@ By following this structured voting process, the project ensures that each relea
 
 ---
 
-## Post-Release Activities
+### 11. Post-Release Activities
 
-*Content coming soon.*
+After a successful vote and the release of Apache Cloudberry (Incubating) version x.y.z, several post-release tasks should be performed to ensure proper dissemination and documentation.
+
+#### 1. Announce the Release
+
+- **Development Mailing List**: Send an announcement to the `dev@cloudberry.apache.org` mailing list summarizing the release.
+- **General Announcement**: If appropriate, send an announcement to `announce@apache.org`. Ensure that the email is sent from an `@apache.org` address, as required.
+
+#### 2. Update the Website
+
+- **Download Page**: Update the project's download page to include links to the new release artifacts.
+- **Release Notes**: Add the release notes for version x.y.z to the website.
+- **Documentation**: Ensure that any version-specific documentation is updated accordingly.
+
+#### 3. Update Issue Tracker
+
+- **Close Resolved Issues**: Ensure that all issues resolved in this release are closed.
+- **Update Versions**: Mark version x.y.z as released in the issue tracker.
+- **Create New Version**: Create a new version entry for the next planned release.
+
+#### 4. Tag the Release in Version Control
+
+- **Create Git Tag**: Tag the release in the version control system with a tag like `vX.Y.Z`.
+- **Push Tag**: Push the tag to the remote repository.
+
+#### 5. Archive Old Releases
+
+- **Move Old Artifacts**: Move previous release artifacts to the archive directory, if applicable.
+- **Update Links**: Ensure that links to old releases are updated to point to the archive location.
+
+#### 6. Prepare for Next Development Cycle
+
+- **Increment Version**: Update the version number in the codebase to the next snapshot version (e.g., x.y.z+1-SNAPSHOT).
+- **Update Documentation**: Begin updating documentation to reflect ongoing development.
+
+By completing these post-release activities, the project maintains clarity and ensures that users and contributors have access to the latest information and resources.
