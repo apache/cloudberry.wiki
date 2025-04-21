@@ -184,9 +184,16 @@ For example, version `2.0.0` indicates a major release with potential breaking c
 2. **Update Configuration Files**:
    - Modify the version number in `configure.ac`:
      ```bash
-     AC_INIT([Cloudberry Database], [2.0.0], [info@cloudberrydb.org], [], [https://www.cloudberrydb.org/])
+     AC_INIT([Apache Cloudberry], [2.0.0], [dev@cloudberry.apache.org], [], [https://cloudberry.apache.org/])
      ```
    - Update the `VERSION` file, if present, with the new version number.
+
+    If the new release is a major release, you also need to change the version number in the file `gpMgmt/bin/gppylib/gpversion.py`:
+
+    ```
+    MAIN_VERSION = [2,99]
+    ```
+
 
 3. **Regenerate Configuration Scripts**:
    After updating `configure.ac`, regenerate the `configure` script:
