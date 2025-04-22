@@ -59,6 +59,49 @@ Assigning a Release Manager (RM) is a critical step in orchestrating a successfu
 
 ---
 
+### 2a. Use of GitHub Project Boards (Experimental)
+
+To improve transparency and community coordination during releases, the Apache Cloudberry (Incubating) project is experimenting with the use of GitHub Project boards to organize release-related work.
+
+#### Purpose
+
+GitHub Projects provide a shared, visual way to track all release deliverables and tasks, including:
+
+- Proposed and prioritized PRs
+- Packaging and convenience binary tasks
+- Testing and verification work
+- Vote coordination and post-release activities
+
+The board supplements, but does not replace, Apache’s official release requirements and email-driven decision making.
+
+#### Current Board for 2.0.0 Release
+
+A dedicated project board has been created for the 2.0.0 release:
+
+**GitHub Project**: https://github.com/orgs/apache/projects/490
+
+This board is structured with the following columns:
+
+- **Scope & Planning** – Goals, coordination, and planning threads
+- **Candidate PRs** – PRs proposed for inclusion
+- **In Progress** – Tasks being actively worked on
+- **Awaiting Feedback** – Tasks pending review or testing
+- **Ready for RC** – Items finalized for release candidate preparation
+- **Vote in Progress** – Release voting in motion
+- **Post-Release Tasks** – Website updates, announcements, packaging
+- **Done** – Items that are completed and closed
+
+#### Notes for Incubation
+
+- This project board is a **community coordination tool**, not a substitute for ASF processes.
+- All official release decisions, including release approvals and voting, must occur via the `dev@cloudberry.apache.org` and `general@incubator.apache.org` mailing lists, per ASF Incubator policy.
+- Only source code releases voted on by the PPMC and IPMC are considered official ASF releases.
+- Convenience binaries (e.g., RPMs, `.deb`, Docker images) may be tracked here, but are published separately and clearly labeled as such.
+
+This use of GitHub Projects may evolve as the community gains experience and as we move toward graduation from the Apache Incubator.
+
+---
+
 ### 3. Review and Finalize Codebase
 
 Before initiating a release, it's crucial to ensure that the codebase is stable, compliant, and ready for distribution. This involves thorough reviews, testing, and final adjustments to meet the project's quality standards and ASF policies.
