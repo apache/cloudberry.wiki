@@ -40,8 +40,8 @@ This vote will be open for at least 72 hours -  June 8, 2025 at 08:00 UTC.
 Checklist for reference:
 
 [ ] Download links are valid and accessible.
-[ ] PGP signature is valid for the release artifact using the KEYS file (see instructions below).
-[ ] SHA512 checksums are correct and verified (see instructions below).
+[ ] PGP signature is valid for the release artifact using the KEYS file.
+[ ] SHA512 checksums are correct and verified.
 [ ] Source release artifact filename includes "incubating".
 [ ] LICENSE, NOTICE, and DISCLAIMER files exist and are accurate.
 [ ] No unexpected binary files in the source release.
@@ -51,7 +51,7 @@ Checklist for reference:
 PGP Signature and SHA512 checksums Verification Instructions
 
 Please refer to our step-by-step guide:
-https://github.com/apache/cloudberry/wiki/Apache-PGP-and-SHA512-VerificationPGP Signature and SHA512 Verification Instructions
+https://github.com/apache/cloudberry/wiki/Apache-PGP-and-SHA512-Verification
 
 About Convenience Binaries
 
