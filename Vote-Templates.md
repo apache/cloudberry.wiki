@@ -35,7 +35,7 @@ Please review the release candidate and cast your vote:
 [ ]  0 No opinion
 [ ] -1 Disapprove (please explain why)
 
-This vote will be open for at least 72 hours -  June 8, 2025 at 08:00 UTC.
+The vote is open for at least 72 hours and will close no earlier than June 8, 2025 at 08:00 UTC.
 
 Checklist for reference:
 
