@@ -28,7 +28,7 @@ Primary key fingerprint: 3B90 B563 4E45 06F0 5BA5  1F2F C960 4135 C07C D12A
 
 ```
 
-### SHA512 checksum verification:
+### SHA512 Checksum Verification:
 
 ```bash
 sha512sum -c apache-cloudberry-2.0.0-incubating-rc1-src.tar.gz.sha512
