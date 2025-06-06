@@ -54,7 +54,7 @@ This page provides a structured checklist for preparing and validating a source 
   - [ ] `.asc` GPG signature
   - [ ] `.sha512` checksum
 - [ ] Artifacts are named using the pattern:  
-  `apache-cloudberry-incubating-<version>-src.tar.gz`
+  `apache-cloudberry-<version>-incubating-rcN.src.tar.gz`
 
 ---
 
