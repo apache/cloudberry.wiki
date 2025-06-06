@@ -21,7 +21,7 @@ This page provides a structured checklist for preparing and validating a source 
 - [ ] Archive includes required top-level files:
   - [ ] `LICENSE`
   - [ ] `NOTICE`
-  - [ ] `DISCLAIMER-WIP` (or `DISCLAIMER`)
+  - [ ] `DISCLAIMER`
   - [ ] `README`
 - [ ] No binary files are included (e.g., `.jar`, `.exe`, `.so`, `.dll`)
 - [ ] File names include the word `incubating`
