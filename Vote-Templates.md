@@ -49,6 +49,36 @@ Checklist for reference:
 [ ] All source files have appropriate ASF headers (excluding generated files and legacy files).
 [ ] Build completes successfully from source with clear instructions.
 
+PGP Signature Verification Instructions
+
+To verify the integrity and authenticity of the release artifacts, use the Apache PGP process:
+
+- Import the release manager’s public key (if not already trusted):
+
+curl https://dist.apache.org/repos/dist/dev/incubator/cloudberry/KEYS | gpg --import
+
+- Verify the signature of the source release artifact:
+
+gpg --verify apache-cloudberry-2.0.0-incubating-rc1-src.tar.gz.asc apache-cloudberry-2.0.0-incubating-rc1-src.tar.gz
+
+You should see output similar to:
+
+gpg: Good signature from "Ed Espino <espino@apache.org>"
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+
+This means the signature is cryptographically valid, but unless you've personally signed Ed's key or imported it via a trusted web of trust, it will remain "untrusted" (expected behavior).
+
+Validate the SHA512 checksum:
+
+sha512sum -c apache-cloudberry-2.0.0-incubating-rc1-src.tar.gz.sha512
+
+The output should show:
+
+apache-cloudberry-2.0.0-incubating-rc1-src.tar.gz: OK
+
+For more information, see the Apache Release Signing Guide - https://www.apache.org/dev/release-signing.html
+
 About Convenience Binaries
 
 As this is our initial release under the Apache Software Foundation, we are not providing any convenience binaries (such as .rpm, .deb, or Docker images) as part of this vote. The official release consists solely of the source artifacts linked above.
