@@ -1,11 +1,11 @@
 ## [VOTE] Release Apache Cloudberry (Incubating)
 
 ```
-Subject:[VOTE] Release Apache Cloudberry (Incubating) 2.0.0 (rc1)
+Subject:[VOTE] Release Apache Cloudberry (Incubating) 2.0.0-rc1
 
 Hi all,
 
-I would like to call a VOTE to release **Apache Cloudberry (Incubating) 2.0.0 (rc1) — the first official Apache release of the project since it entered incubation.
+I would like to call a VOTE to release **Apache Cloudberry (Incubating) 2.0.0-rc1** — the first official Apache release of the project since it entered incubation.
 
 While the community has produced releases prior to joining the Apache Software Foundation, this is our first release under the ASF's governance, following the official Apache release process and incorporating all relevant legal, licensing, and distribution requirements.
 
@@ -35,8 +35,17 @@ Please review the release candidate and cast your vote:
 [ ]  0 No opinion
 [ ] -1 Disapprove (please explain why)
 
-
 This vote will be open for at least 72 hours.
+
+Checklist for reference:
+
+[ ] Download links are valid.
+[ ] Checksums and signatures.
+[ ] incubating in name.
+[ ] LICENSE/NOTICE/DISCLAIMER files exist.
+[ ] No unexpected binary files.
+[ ] All source files have ASF headers.
+[ ] Can compile from source.
 
 About Convenience Binaries
 
