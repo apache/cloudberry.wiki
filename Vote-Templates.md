@@ -39,13 +39,15 @@ This vote will be open for at least 72 hours.
 
 Checklist for reference:
 
-[ ] Download links are valid.
-[ ] Checksums and signatures.
-[ ] incubating in name.
-[ ] LICENSE/NOTICE/DISCLAIMER files exist.
-[ ] No unexpected binary files.
-[ ] All source files have ASF headers if necessary.
-[ ] Can compile from source.
+Checklist for reference:
+
+[ ] Download links are valid and accessible.
+[ ] SHA512 checksums and PGP signatures are correct and verified.
+[ ] Source release artifact filename includes "incubating".
+[ ] LICENSE, NOTICE, and DISCLAIMER files exist and are accurate.
+[ ] No unexpected binary files in the source release.
+[ ] All source files have appropriate ASF headers (excluding generated files and legacy files).
+[ ] Build completes successfully from source with clear instructions.
 
 About Convenience Binaries
 
