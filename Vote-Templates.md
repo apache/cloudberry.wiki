@@ -5,7 +5,7 @@ Subject:[VOTE] Release Apache Cloudberry (Incubating) 2.0.0-rc1
 
 Hi all,
 
-I would like to call a VOTE to release **Apache Cloudberry (Incubating) 2.0.0-rc1** — the first official Apache release of the project since it entered incubation.
+I would like to call a VOTE to release Apache Cloudberry (Incubating) 2.0.0-rc1 — the first official Apache release of the Apache Cloudberry (Incubating) project since it entered incubation.
 
 While the community has produced releases prior to joining the Apache Software Foundation, this is our first release under the ASF's governance, following the official Apache release process and incorporating all relevant legal, licensing, and distribution requirements.
 
@@ -35,19 +35,20 @@ Please review the release candidate and cast your vote:
 [ ]  0 No opinion
 [ ] -1 Disapprove (please explain why)
 
-This vote will be open for at least 72 hours.
+This vote will be open for at least 72 hours -  June 8, 2025 at 08:00 UTC.
 
 Checklist for reference:
 
 [ ] Download links are valid and accessible.
-[ ] SHA512 checksums and PGP signatures are correct and verified.
+[ ] PGP signature is valid for the release artifact using the KEYS file (see instructions below).
+[ ] SHA512 checksums are correct and verified (see instructions below).
 [ ] Source release artifact filename includes "incubating".
 [ ] LICENSE, NOTICE, and DISCLAIMER files exist and are accurate.
 [ ] No unexpected binary files in the source release.
 [ ] All source files have appropriate ASF headers (excluding generated files and legacy files).
 [ ] Build completes successfully from source with clear instructions.
 
-PGP Signature Verification Instructions
+PGP Signature and SHA512 Verification Instructions
 
 To verify the integrity and authenticity of the release artifacts, use the Apache PGP process:
 
