@@ -1,0 +1,52 @@
+## [VOTE] Release Apache Cloudberry (Incubating)
+
+```
+Subject:[VOTE] Release Apache Cloudberry (Incubating) 2.0.0 (rc1)
+
+Hi all,
+
+I would like to call a VOTE to release **Apache Cloudberry (Incubating) 2.0.0 (rc1) — the first official Apache release of the project since it entered incubation.
+
+While the community has produced releases prior to joining the Apache Software Foundation, this is our first release under the ASF's governance, following the official Apache release process and incorporating all relevant legal, licensing, and distribution requirements.
+
+---
+
+Release Candidate Artifacts
+
+Staged release artifacts:
+https://dist.apache.org/repos/dist/dev/incubator/cloudberry/2.0.0-incubating-rc1/
+
+Git tag:
+https://github.com/apache/cloudberry/releases/tag/2.0.0-incubating-rc1
+
+Commit:
+https://github.com/apache/cloudberry/commit/ce1fc9438989ac22146c1c7e483933f3560e6572
+
+PGP signature key:
+3B90B5634E4506F05BA51F2FC9604135C07CD12A — Ed Espino (espino@apache.org)
+
+KEYS file:
+https://dist.apache.org/repos/dist/dev/incubator/cloudberry/KEYS
+
+How to Vote
+Please review the release candidate and cast your vote:
+
+[ ] +1 Approve the release
+[ ]  0 No opinion
+[ ] -1 Disapprove (please explain why)
+
+
+This vote will be open for at least 72 hours.
+
+---
+
+Thanks for reviewing and voting!
+
+Best,
+-=Ed Espino
+(on behalf of the Apache Cloudberry (Incubating) community)
+
+---
+
+Note: follow ASF release policy and Incubator guidelines: https://incubator.apache.org/guides/releasemanagement.html
+```
