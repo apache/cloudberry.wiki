@@ -38,7 +38,7 @@ Please review the release candidate and cast your vote:
 
 This vote will be open for at least 72 hours.
 
-About Binaries
+About Convenience Binaries
 
 As this is our initial release under the Apache Software Foundation, we are not providing any convenience binaries (such as .rpm, .deb, or Docker images) as part of this vote. The official release consists solely of the source artifacts linked above.
 
