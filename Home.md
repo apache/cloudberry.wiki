@@ -49,6 +49,14 @@ Additional requirements and procedures that apply during incubation:
 
 ---
 
+## 🌱 Releases (Incubating)
+
+Note: Apache Cloudberry is currently in the Apache Incubator. All releases listed here are release candidates and are not official ASF releases until approved by the Incubator PMC.
+
+- [Releases-(Incubating)](https://github.com/apache/cloudberry/wiki/Releases-(Incubating))
+
+---
+
 ## 🤝 Contributing to This Wiki
 
 Project committers and mentors are welcome to extend this Wiki as our processes evolve.
