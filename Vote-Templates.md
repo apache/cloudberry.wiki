@@ -51,7 +51,7 @@ Checklist for reference:
 PGP Signature and SHA512 checksums Verification Instructions
 
 Please refer to our step-by-step guide:
-https://github.com/apache/cloudberry/wiki/Apache-PGP-and-SHA512-Verification
+https://github.com/apache/cloudberry/wiki/Apache-PGP-Signature-and-SHA512-Checksum-Verification
 
 About Convenience Binaries
 
