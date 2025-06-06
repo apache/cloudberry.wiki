@@ -38,8 +38,11 @@ This page provides a structured checklist for preparing and validating a source 
 
 ## 4. License & Dependency Audit
 
-- [ ] ASF RAT (Release Audit Tool) has been run and verified
-- [ ] All source files contain ASF license headers
+- [ ] ASF RAT (Release Audit Tool) has been run and verified. The following is run in the root source directory:
+```
+mvn apache-rat:check
+```
+- [ ] All new source files contain ASF license headers
 - [ ] Dependencies are reviewed for license compatibility (Apache License 2.0 or ASF-compatible)
 - [ ] Third-party LICENSE/NOTICE adjustments (if applicable) are present
 
