@@ -39,8 +39,6 @@ This vote will be open for at least 72 hours.
 
 Checklist for reference:
 
-Checklist for reference:
-
 [ ] Download links are valid and accessible.
 [ ] SHA512 checksums and PGP signatures are correct and verified.
 [ ] Source release artifact filename includes "incubating".
