@@ -174,7 +174,7 @@ Ensuring that all code and dependencies comply with ASF licensing policies is a 
 - **LICENSE File**: Ensure the LICENSE file accurately reflects the project's licensing terms and includes all necessary notices.
 - **NOTICE File**: Update the NOTICE file to include attributions for bundled third-party components, as required.
 - **Third-Party Notices**: If applicable, include a separate file detailing third-party notices and attributions.
-- **DISCLAIMER File**: All source releases must include a `DISCLAIMER` or `DISCLAIMER-WIP` file to indicate the project's incubation status, as required by the ASF Incubator policy.
+- **DISCLAIMER File**: All source releases must include a `DISCLAIMER` file to indicate the project's incubation status, as required by the ASF Incubator policy.
 
 By thoroughly verifying licensing and dependencies, the project upholds ASF standards and fosters trust within the community.
 
@@ -227,9 +227,8 @@ For example, version `2.0.0` indicates a major release with potential breaking c
 2. **Update Configuration Files**:
    - Modify the version number in `configure.ac`:
      ```bash
-     AC_INIT([Apache Cloudberry], [2.0.0], [dev@cloudberry.apache.org], [], [https://cloudberry.apache.org/])
+     AC_INIT([Apache Cloudberry], [2.0.0-devel], [dev@cloudberry.apache.org], [], [https://cloudberry.apache.org/])
      ```
-   - Update the `VERSION` file, if present, with the new version number.
 
     If the new release is a major release, you also need to change the version number in the file `gpMgmt/bin/gppylib/gpversion.py`:
 
@@ -246,15 +245,19 @@ For example, version `2.0.0` indicates a major release with potential breaking c
 
 4. **Commit Changes**:
    ```bash
-   git add configure.ac VERSION configure
-   git commit -m "Set version number to 2.0.0 for upcoming release"
+   git commit -am "Prepare 2.0.0-incubating-rc1 release candidate on REL_2_STABLE
+   
+   - Update version in configure.ac to 2.0.0-incubating-rc1
+   - Regenerate configure script with updated version metadata
+   - Set Maven pom.xml project version to 2.0.0-incubating-rc1"
+
    ```
 
 5. **Tag the Release**:
    Create an annotated tag for the release:
    ```bash
-   git tag -a v2.0.0-incubating -m "Apache Cloudberry (Incubating) 2.0.0 Release"
-   git push origin v2.0.0-incubating
+   git tag -a 2.0.0-incubating-rc1 -m "Apache Cloudberry (Incubating) 2.0.0-incubating-rc1 Release Candidate"
+   git push origin 2.0.0-incubating-rc1
    ```
 
 #### Best Practices
