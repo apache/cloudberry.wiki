@@ -44,7 +44,7 @@ Checklist for reference:
 [ ] incubating in name.
 [ ] LICENSE/NOTICE/DISCLAIMER files exist.
 [ ] No unexpected binary files.
-[ ] All source files have ASF headers.
+[ ] All source files have ASF headers if necessary.
 [ ] Can compile from source.
 
 About Convenience Binaries
