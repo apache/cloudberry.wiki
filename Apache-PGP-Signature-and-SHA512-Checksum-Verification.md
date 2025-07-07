@@ -5,7 +5,7 @@ To verify the integrity and authenticity of the release artifacts, use the Apach
 * Import the release manager’s public key (if not already trusted):
 
 ```bash
-curl https://dist.apache.org/repos/dist/dev/incubator/cloudberry/KEYS | gpg --import
+curl https://dist.apache.org/repos/dist/release/incubator/cloudberry/KEYS | gpg --import
 ```
 
 * Verify the signature of the source release artifact:
