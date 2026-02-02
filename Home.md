@@ -28,6 +28,7 @@ Guides for configuring and maintaining development and automation infrastructure
 - [GitHub Actions CI/CD](https://github.com/apache/cloudberry/wiki/GitHub-Actions-CI-CD)
 - [GPG Key Setup and Usage](https://github.com/apache/cloudberry/wiki/GPG-Key-Setup)
 - [Website Publishing via ASF Infrastructure](https://github.com/apache/cloudberry/wiki/Website-Publishing)
+- [Handling GitHub “Rebase and merge” Disabled](https://github.com/apache/cloudberry/wiki/Rebase-and-merge)
 
 ---
 
