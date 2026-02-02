@@ -2,9 +2,27 @@ GitHub may show:
 
 > This branch cannot be rebased due to conflicts
 
-This typically happens when you have a pull request with more than 100 commits. **This does NOT mean your pull request is broken.** It only affects GitHub’s UI merge method. We can merge via CLI. Assume you have the write access to the target branch.
+**This does NOT mean your pull request is broken.** This typically happens when you have a large pull request with more than 100 commits or duplicated histories. It only affects GitHub’s UI merge method. We can merge via CLI. 
 
-If the GitHub button is unavailable, you can just merge manually under a clean workdir. In the following branch, we take the `REL_2_STABLE` as the target branch, and `pr-branch` as the PR branch.
+> [!Note]
+> This workflow requires committer push access.
+
+# Background
+
+For Apache Cloudberry release branches (e.g., REL_2_STABLE), we prefer a controlled and reproducible merge process.
+
+Manual merging allows us to:
+- Preserve release branch stability
+- Keep CI traceability
+- Handle large PRs that GitHub UI cannot rebase automatically
+
+# Assumptions
+
+- Target branch: `REL_2_STABLE`
+- PR branch: `pr-branch`
+- You have push access to the Apache Cloudberry repository
+
+# Workflow
 
 ## Step 1: Download the Cloudberry Source Files
 
@@ -18,24 +36,33 @@ cd cloudberry
 ```bash
 git fetch origin pull/pr-id/head:pr-branch
 git checkout pr-branch
-git rebase origin/REL_2_STABLE
+```
 
+Rebase PR onto the target branch (Recommended. This rewrites the PR branch history. Resolve conflicts if any.):
+
+```bash
+git rebase origin/REL_2_STABLE
+```
+
+## Step 3: Update the Target Branch
+
+```bash
 git checkout REL_2_STABLE
 git pull origin REL_2_STABLE
 ```
 
-## Step 3: Merge into Release Branch
+## Step 4: Merge the PR into the Release Branch
 
 ```bash
 git merge pr-branch --no-ff
 ```
 
-## Step 4: Push to Release Branch
+## Step 5: Push to the Release Branch
 
 ```bash
 git push origin REL_2_STABLE
 ```
 
-# Case
+# References
 
 - https://lists.apache.org/thread/w6x45nqpx5gtf6xwn5zxv61lp8ky2ydq
