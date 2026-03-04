@@ -92,7 +92,7 @@ cp -r devops/build/packaging/deb/ubuntu22.04/* ./debian/
 ./devops/build/packaging/deb/build-deb.sh -v 2.1.0
 ```
 
-The resulting .deb package will be generated in the parent directory.
+The resulting .deb package will be generated in the parent directory of the cloudberry source directory (i.e., one level above the current cloudberry directory where the build command is executed), not inside the cloudberry directory itself.
 
 ## Install and Verify RPM/DEB
 
