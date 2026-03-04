@@ -30,10 +30,10 @@ The build output should produce a complete installation directory, typically:
 
 ## Build RPM Package
 
-### Step 1: Install rpm-build
+### Step 1: Install rpmbuild
 
 ```
-sudo dnf install rpmbuild
+sudo dnf install rpm-build
 ```
 
 ### Step 2: Prepare rpmbuild directories and spec file
