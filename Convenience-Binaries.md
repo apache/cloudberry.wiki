@@ -75,7 +75,7 @@ ls ~/rpmbuild/RPMS/aarch64/apache-cloudberry-db-incubating-2.1.0-1.el9.aarch64.r
 ### Step 1: Install Required Tools
 
 ```
-sudo apt install dpkg-dev dpkg-buildpackage
+sudo apt install dpkg-dev
 ```
 
 ### Step 2: Prepare Debian Packaging Files
