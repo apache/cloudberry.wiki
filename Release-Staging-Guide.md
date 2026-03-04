@@ -1,6 +1,12 @@
-This document describes how to use the `cloudberry-release.sh` script to prepare an Apache Cloudberry (Incubating) release candidate.
+This document describes how to use the `cloudberry-release.sh` scripts to prepare an Apache Cloudberry (Incubating) and sub-components Apache release candidate.
 
 It is intended for Release Managers and PPMC members responsible for creating source artifacts.
+
+
+# For main repo (`apache/cloudberry`)
+
+> [!Note]
+> Please always use the latest copy of `cloudberry-release.sh` file: https://github.com/apache/cloudberry/blob/main/devops/release/cloudberry-release.sh
 
 ## 1. Overview
 
@@ -124,7 +130,7 @@ If any mismatch exists, the script will abort.
 
 > ⚠️ Do not use this for official Apache releases.
 
-### 4.4 Use a Local Repo Path
+### 4.4 Use a Local Repo Path (Recommended)
 
 ```bash
 ./cloudberry-release.sh --stage \
@@ -216,3 +222,31 @@ Please use autoconf 2.69 on Rocky Linux 9 to generate the new configure file.
 - GPG Key Not Found
 
   Import or generate your Apache GPG key.
+
+# For Cloudberry PXF (`apache/cloudberry-pxf`)
+
+> [!Note]
+> Please always use the latest copy of `cloudberry-pxf-release.sh` file: https://github.com/apache/cloudberry-pxf/blob/main/package/cloudberry-pxf-release.sh
+
+The `cloudberry-pxf-release.sh` script logic is similar to `cloudberry-release.sh`.
+
+```bash
+./cloudberry-pxf-release.sh --stage \
+  --tag 2.0.0-incubating-rc1 \
+  --repo ~/cloudberry-pxf \
+  --gpg-user your@apache.org
+```
+
+# For Cloudberry Backup (`apache/cloudberry-backup`)
+
+> [!Note]
+> Please always use the latest copy of `cloudberry-backup-release.sh` file: https://github.com/apache/cloudberry-backup/blob/main/cloudberry-backup-release.sh
+
+The `cloudberry-backup-release.sh` script logic is similar to `cloudberry-release.sh`.
+
+```bash
+./cloudberry-backup-release.sh --stage \
+  --tag 2.0.0-incubating-rc1 \
+  --repo ~/cloudberry-backup \
+  --gpg-user your@apache.org
+```
