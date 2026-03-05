@@ -47,8 +47,8 @@ cp ~/cloudberry/devops/build/packaging/rpm/apache-cloudberry-db-incubating.spec 
 Copy the LICENSE file into the installation directory:
 
 ```
-sudo cp /path/to/cloudberry/LICENSE \
-  /usr/local/cloudberry-db-2.1.0/
+sudo cp ~/cloudberry/LICENSE \
+  /usr/local/cloudberry-db/
 ```
 
 ### Step 3: Run RPM build script
