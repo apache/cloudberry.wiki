@@ -138,3 +138,101 @@ Verify connection:
 psql postgres
 ```
 
+---
+
+# 2. cloudberry-backup
+
+> ⚠️ cloudberry-backup is built with CGO enabled (CGO_ENABLED=1).
+> Therefore, the resulting binary links against the system glibc.
+>
+> To maximize compatibility across Linux distributions,
+> it is recommended to build on Rocky Linux 8 (glibc 2.28),
+> which provides a lower glibc baseline.
+>
+> Building on newer systems (e.g., Ubuntu 22.04 or Rocky 9)
+> may produce binaries requiring newer glibc versions,
+> which could fail on older environments.
+
+## 2.1 Build Portable Binary Package
+
+```bash
+cd ~/cloudberry-backup
+make package
+```
+
+### Output Location
+
+The generated tarball will be located in:
+
+```
+build/
+```
+
+Example filename:
+
+```
+apache-cloudberry-backup-incubating-2.1.0-linux-arm64.tar.gz
+```
+
+## 2.2 Install cloudberry-backup
+
+Extract the package:
+
+```bash
+tar xvf apache-cloudberry-backup-incubating-2.1.0-linux-arm64.tar.gz
+cd apache-cloudberry-backup-incubating-2.1.0-linux-arm64
+```
+
+Run the installation script:
+
+```bash
+sudo ./install.sh
+```
+
+This script copies the following binaries into the Cloudberry installation `bin/` directory:
+
+* `gpbackup`
+* `gprestore`
+* `gpbackup_helper`
+* `gpbackup_s3_plugin`
+
+---
+
+# 3. cloudberry-pxf
+
+Packaging for **cloudberry-pxf** is also simplified via Makefile targets.
+
+## 3.1 Build DEB Package
+
+```bash
+make deb
+```
+
+### Output Location
+
+```
+build/
+```
+
+## 3.2 Build RPM Package
+
+```bash
+make rpm
+```
+
+### Output Location
+
+```
+build/rpmbuild/RPMS/
+```
+
+---
+
+## Notes
+
+* cloudberry-backup produces portable tarball binaries.
+* cloudberry-pxf provides native DEB and RPM packages.
+* Always verify installation compatibility with your target Cloudberry version.
+* For Apache releases, these are considered convenience binaries and must be reproducible from source.
+
+
