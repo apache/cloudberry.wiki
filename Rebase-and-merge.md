@@ -44,38 +44,31 @@ Rebase PR onto the target branch (Recommended. This rewrites the PR branch histo
 git rebase origin/REL_2_STABLE
 ```
 
-## Step 3: Pre-check Branch Status
-
-Before proceeding with the manual merge, please verify the purity of your local PR branch and confirm it is based on the latest `origin/REL_2_STABLE`.
-
-Run the following commands to perform the validation:
-
-```bash
-# 1. Check for Merge Commits
-# Expected output: EMPTY. If any commit IDs are listed, your branch contains merge commits that should be cleaned.
-git rev-list --merges origin/REL_2_STABLE..HEAD
-
-# 2. Verify base synchronization with REL_2_STABLE
-# Expected output: "rebased on latest REL_2_STABLE"
-git merge-base --is-ancestor origin/REL_2_STABLE HEAD && echo "rebased on latest REL_2_STABLE"
-```
-
-**Validation Criteria:**
-
-- Command 1: Must return **no output**. This ensures a clean, linear commit history.
-- Command 2: Must output **"rebased on latest REL_2_STABLE"**. If there is no output or an error occurs, your branch is behind the remote upstream. You must execute git rebase `origin/REL_2_STABLE` before continuing.
-
-## Step 4: Update the Target Branch
+## Step 3: Update the Target Branch
 
 ```bash
 git checkout REL_2_STABLE
 git pull origin REL_2_STABLE
 ```
 
-## Step 5: Merge the PR into the Release Branch
+## Step 4: Merge the PR into the Release Branch
 
 ```bash
 git merge --ff-only pr-branch
+```
+
+## Step 5: Final Validation (Pre-push Check)
+
+Before pushing to the remote repository, perform a final check to ensure the local `REL_2_STABLE` is clean and contains no merge commits.
+
+```bash
+# 1. Ensure no merge commits exist in the commits about to be pushed
+# Expected output: EMPTY
+git rev-list --merges origin/REL_2_STABLE..HEAD
+
+# 2. Verify the local branch is ahead of origin/REL_2_STABLE and linearly integrated
+# Expected output: "Ready to push"
+git merge-base --is-ancestor origin/REL_2_STABLE HEAD && echo "Ready to push"
 ```
 
 ## Step 6: Push to the Release Branch
