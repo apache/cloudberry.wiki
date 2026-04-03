@@ -36,32 +36,16 @@ The build output should produce a complete installation directory, typically:
 sudo dnf install rpm-build
 ```
 
-### Step 2: Prepare rpmbuild directories and spec file
+### Step 2: Run RPM build script
 
 ```
-mkdir -p ~/rpmbuild/SPECS
-cp ~/cloudberry/devops/build/packaging/rpm/apache-cloudberry-db-incubating.spec \
-  ~/rpmbuild/SPECS/
-```
-
-Copy the LICENSE file into the installation directory:
-
-```
-sudo cp ~/cloudberry/LICENSE \
-  /usr/local/cloudberry-db/
-```
-
-### Step 3: Run RPM build script
-
-```
-cd devops/build/packaging/rpm
-./build-rpm.sh -v <version> -r <release>
+./devops/build/packaging/rpm/build-rpm.sh -v <version> -r <release>
 ```
 
 Example:
 
 ```
-./build-rpm.sh -v 2.1.0 -r 1
+./devops/build/packaging/rpm/build-rpm.sh -v 2.1.0 -r 1
 ```
 
 Output Location:
@@ -78,15 +62,7 @@ ls ~/rpmbuild/RPMS/aarch64/apache-cloudberry-db-incubating-2.1.0-1.el9.aarch64.r
 sudo apt install dpkg-dev
 ```
 
-### Step 2: Prepare Debian Packaging Files
-
-```
-cd ~/cloudberry
-mkdir -p debian
-cp -r devops/build/packaging/deb/ubuntu22.04/* ./debian/
-```
-
-### Step 3: Build DEB
+### Step 2: Build DEB
 
 ```
 ./devops/build/packaging/deb/build-deb.sh -v 2.1.0
@@ -106,7 +82,7 @@ sudo apt --fix-broken install -y ./apache-cloudberry-db-incubating-2.1.0-1-ubunt
 ```
 
 After installation:
-- A gpadmin user should be configured
+- A `gpadmin` user should be configured
 - Default installation path: `/usr/local/cloudberry-db`
 
 ### Start Single-Node Demo Cluster
