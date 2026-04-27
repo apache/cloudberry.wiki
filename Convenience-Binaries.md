@@ -182,6 +182,17 @@ This script copies the following binaries into the Cloudberry installation `bin/
 
 Packaging for **cloudberry-pxf** is also simplified via Makefile targets.
 
+Env settings:
+
+```
+source /usr/local/cloudberry-db/cloudberry-env.sh
+
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk
+
+export GOPATH=$HOME/go
+export PATH=$PATH:/usr/local/go/bin:$GOPATH/bin
+```
+
 ## 3.1 Build DEB Package
 
 ```bash
