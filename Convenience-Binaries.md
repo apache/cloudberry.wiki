@@ -133,6 +133,10 @@ psql postgres
 
 ```bash
 cd ~/cloudberry-backup
+
+export GOPATH=$HOME/go
+export PATH=$PATH:/usr/local/go/bin:$GOPATH/bin
+
 make package
 ```
 
