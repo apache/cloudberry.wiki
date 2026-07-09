@@ -117,3 +117,20 @@ gpg --keyserver keyserver.ubuntu.com --send-key <key-id> # e.g., F77B887A4F25A94
 ## Check whether the key is created successfully
 
 Uploading takes about one minute; after that, you can check your email at the corresponding keyserver. E.g., you can open the URL `https://keyserver.ubuntu.com/` in your browser and search your email.
+
+## Add your GPG public key to the project KEYS file
+
+The svn repository of the release branch is: https://dist.apache.org/repos/dist/release/incubator/cloudberry
+
+Please add the public key to KEYS in the release branch:
+
+```
+svn co https://dist.apache.org/repos/dist/release/incubator/cloudberry
+
+cd cloudberry/
+
+(gpg --list-sigs YOURNAME@apache.org && gpg --export --armor YOURNAME@apache.org) >> KEYS # Append your key to the KEYS file
+
+svn commit -m "add gpg key for YOURNAME"  # Maybe you are asked to enter your apache username and password
+```
+
