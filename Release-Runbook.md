@@ -1,8 +1,29 @@
 (Draft, still WIP)
 
-# Create the KEY (Optional, only for the first time setup)
+# Prepare GPG KEY (Optional, only for the first time setup)
 
+Please follow this the page [GPG Key Setup](https://github.com/apache/cloudberry/wiki/GPG-Key-Setup) to create your GPG key and upload the Apache. Each release manager only creates a GPG KEY for the first release, which can be reused for subsequent releases.
 
+# Start discussion about the release
+
+Start a discussion about the next release via sending email to: [dev@cloudberry.apache.org](mailto:cloudberry.apache.org):
+
+- Subject:`[DISCUSS] Release Apache Cloudberry ${release_version}`
+- Body:
+
+```
+Hello, Apache Cloudberry Community,
+
+This is a call for a discussion to release Apache Cloudberry version x.x.0. I would like to take the Release manager for this release.
+
+Please leave your comments here about this release plan. We will bump the version in repo and start the release process after the discussion.
+
+Thanks,
+
+XXX
+```
+
+If the discussion goes positive, you will need to prepare the release artifiacts.
 
 # Git tag
 
