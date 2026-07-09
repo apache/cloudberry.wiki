@@ -16,10 +16,11 @@ Pages in this section describe how we prepare, vote on, and publish releases in 
 
 - [Release Process Overview](https://github.com/apache/cloudberry/wiki/Release-Process-Overview)
 - [Source Release Checklist](https://github.com/apache/cloudberry/wiki/Source-Release-Checklist)
-- [Convenience Binaries](https://github.com/apache/cloudberry/wiki/Convenience-Binaries)
+- [Release Runbook](https://github.com/apache/cloudberry/wiki/Release-Runbook)
 - [ASF RAT and License Checks](https://github.com/apache/cloudberry/wiki/RAT-License-Checks)
 - [Release Staging Guide(Using `cloudberry-release.sh`)](https://github.com/apache/cloudberry/wiki/Release-Staging-Guide)
 - [Generate a Release Changelog](https://github.com/apache/cloudberry/wiki/Release-Changelog)
+- [Convenience Binaries](https://github.com/apache/cloudberry/wiki/Convenience-Binaries)
 
 ---
 
