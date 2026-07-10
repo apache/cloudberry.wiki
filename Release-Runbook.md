@@ -2,19 +2,20 @@
 
 # Prepare GPG KEY (Optional, only for the first time setup)
 
-Please follow this the page [GPG Key Setup](https://github.com/apache/cloudberry/wiki/GPG-Key-Setup) to create your GPG key and upload the Apache. Each release manager only creates a GPG KEY for the first release, which can be reused for subsequent releases.
+Please follow this the page [GPG Key Setup](https://github.com/apache/cloudberry/wiki/GPG-Key-Setup) to create your GPG key and upload to the Apache. Each release manager only creates a GPG KEY for the first time, which can be reused for subsequent releases.
 
-# Start discussion about the release
+# Starting discussion about the new release
 
-Start a discussion about the next release via sending email to: [dev@cloudberry.apache.org](mailto:cloudberry.apache.org):
+Start a discussion about the new release in the dev mailing list.
 
-- Subject:`[DISCUSS] Release Apache Cloudberry ${release_version}`
+- Receiver: `dev@cloudberry.apache.org`
+- Subject:`[DISCUSS] Release Apache Cloudberry x.x.0`
 - Body:
 
 ```
 Hello, Apache Cloudberry Community,
 
-This is a call for a discussion to release Apache Cloudberry version x.x.0. I would like to take the Release manager for this release.
+This is a call for a discussion to release Apache Cloudberry version x.x.0. I would like to take the Release manager role for this release.
 
 Please leave your comments here about this release plan. We will bump the version in repo and start the release process after the discussion.
 
@@ -23,24 +24,33 @@ Thanks,
 XXX
 ```
 
-If the discussion goes positive, you will need to prepare the release artifiacts.
+If the discussion goes positive, you will need to prepare the release artifacts.
 
-# Git tag
+# Creating a Release Candidate
+
+## Creating a tag
+
+You want to ship the new release with other components, like `cloudberry-pxf`, `cloudberry-backup`, or `cloudberry-go-libs` besides the cloudberry core. You need to create the tags for each of them. 
+
+We take a example for creating a tag to the cloudberry core.
 
 ```bash
-# Clone the source
-git clone https://github.com/apache/cloudberry.git
+# Clone the source using the SSH
+git clone git@github.com:apache/cloudberry.git
 
-# Create the tag
-git tag -a x.x.0 2ffc7e60dd4xxxxx -m "Stamp Apache Cloudberry (Incubating) x.x.0"
+# Checkout the target release branch
+git checkout REL_2_STABLE
+
+# Create the tag with the commit SHA
+git tag -a x.x.0-rc1 2ffc7e60dd4xxxxx -m "Apache Cloudberry (Incubating) x.x.0-incubating-rc1 Release Candidate"
 
 # verify the tag info
-git log --oneline
-git cat-file -p x.x.0
+git log -n 1
+git cat-file -p x.x.0-rc1
 git describe
 
 # Push to the repo
-git push origin x.x.0
+git push origin x.x.0-rc1
 ```
 
 # Generate the artifacts
