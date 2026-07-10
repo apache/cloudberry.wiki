@@ -120,17 +120,27 @@ Uploading takes about one minute; after that, you can check your email at the co
 
 ## Add your GPG public key to the project KEYS file
 
-The svn repository of the release branch is: https://dist.apache.org/repos/dist/release/incubator/cloudberry
+Releases are managed through an SVN repository. There are two locations where releases can be committed dev and release. Prior to voting a release is staged in the dev folder (`dist/dev/incubator/cloudberry`) after a release is approved by the IPMC it is then moved to the release location (`dist/release/incubator/cloudberry`) and committed for distribution. The release folder also holds the GPG public keys that are used for signing release in a KEYS file.
+
+- `dev` folder for release candidates: `https://dist.apache.org/repos/dist/dev/incubator/cloudberry`
+- `release` folder for approved release: `https://dist.apache.org/repos/dist/release/incubator/cloudberry`
 
 Please add the public key to KEYS in the release branch:
 
 ```
-svn co https://dist.apache.org/repos/dist/release/incubator/cloudberry
+# Checkout the distribution SVN repositories
+svn co https://dist.apache.org/repos/dist/release/incubator/cloudberry cloudberry-release
 
-cd cloudberry/
+# Change to the ditectory
+cd cloudberry-release
 
-(gpg --list-sigs YOURNAME@apache.org && gpg --export --armor YOURNAME@apache.org) >> KEYS # Append your key to the KEYS file
+# Add your key to the KEYS file
+(gpg --list-sigs YOURNAME@apache.org && gpg --export --armor YOURNAME@apache.org) >> KEYS
 
+# Verify your key is in the file
+cat KEYS | gpg --import-options show-only
+
+# Commit your key
 svn commit -m "add gpg key for YOURNAME"  # Maybe you are asked to enter your apache username and password
 ```
 
