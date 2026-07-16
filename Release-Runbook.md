@@ -377,6 +377,11 @@ On behalf of Apache Cloudberry (Incubating) Team
 
 ## Write an announcement blog
 
+You can take the following blog posts as the reference to write your own announcement blog post:
+
+- [Apache Cloudberry (Incubating) 2.1.0 Released](https://cloudberry.apache.org/blog/announce-apache-cloudberry-2.1.0)
+- [Apache Cloudberry (Incubating) 2.0.0 Released](https://cloudberry.apache.org/blog/announce-apache-cloudberry-2.0.0)
+
 ## Generate the convenience packages
 
 > [!Note]
