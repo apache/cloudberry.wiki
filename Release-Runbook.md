@@ -313,6 +313,13 @@ announcement soon.
 svn del -m "Archiving release 2.0.0" https://dist.apache.org/repos/dist/release/incubator/cloudberry/2.0.0-incubating/
 ```
 
+# Update the Release Page
+
+## Generate the changelog
+
+## Update the Release Page
+
+
 ## Announce new Release
 
 - to:	`annouce@apache.org`
@@ -364,3 +371,9 @@ compliance with ASF processes and governance.
 XXX XX
 On behalf of Apache Cloudberry (Incubating) Team
 ```
+
+# Follow-ups
+
+## Write an announcement blog
+
+## Generate the convenience packages
