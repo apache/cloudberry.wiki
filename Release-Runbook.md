@@ -75,6 +75,7 @@ Then, you can run the release scripts to generate the artifacts:
 ```
 ./cloudberry-release.sh --stage \
   --tag x.x.0-incubating-rc1 \
+  --force-tag-reuse \
   --repo ~/cloudberry \
   --gpg-user your@apache.org
 ```
@@ -84,6 +85,7 @@ Then, you can run the release scripts to generate the artifacts:
 ```
 ./cloudberry-pxf-release.sh --stage \
   --tag x.x.0-incubating-rc1 \
+  --force-tag-reuse \
   --repo ~/cloudberry-pxf \
   --gpg-user your@apache.org
 ```
@@ -93,6 +95,7 @@ Then, you can run the release scripts to generate the artifacts:
 ```
 ./cloudberry-backup-release.sh --stage \
   --tag 2.0.0-incubating-rc1 \
+  --force-tag-reuse \
   --repo ~/cloudberry-backup \
   --gpg-user your@apache.org
 ```
