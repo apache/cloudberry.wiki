@@ -68,6 +68,9 @@ We have a release script for cloudberry core, cloudberry-pxf and cloudberry-back
 
 Before going ahead, you can copy the latest [`cloudberry-release.sh`](https://github.com/apache/cloudberry/blob/main/devops/release/cloudberry-release.sh), [`cloudberry-pxf-release.sh`](https://github.com/apache/cloudberry-pxf/blob/main/package/cloudberry-pxf-release.sh), and [`cloudberry-backup-release.sh`](https://github.com/apache/cloudberry-backup/blob/main/cloudberry-backup-release.sh) to a new blank directory.
 
+> [!NOTE]
+> Since we have created the `git tag` manually in the above steps, so we need to add the option `--force-tag-reuse` to the following command to reuse the existed tags.
+
 Then, you can run the release scripts to generate the artifacts:
 
 - Cloudberry core:
