@@ -1,13 +1,15 @@
 > [!NOTE]
-> Draft, still WIP
+> This document is still a work in progress.
 
-# Prepare GPG KEY (Optional, only for the first time setup)
+This runbook describes the end-to-end release procedure for Apache Cloudberry (Incubating), from starting the release discussion to publishing the final release.
 
-Please follow this the page [GPG Key Setup](https://github.com/apache/cloudberry/wiki/GPG-Key-Setup) to create your GPG key and upload to the Apache. Each release manager only creates a GPG KEY for the first time, which can be reused for subsequent releases.
+# Prepare GPG Key (Optional, only for the first time setup)
+
+Please refer to the [GPG Key Setup](https://github.com/apache/cloudberry/wiki/GPG-Key-Setup) page to create your GPG key and upload to the Apache. Each Release Manager only needs to create a GPG key once, which can be reused for subsequent releases.
 
 # Starting discussion about the new release
 
-Start a discussion about the new release in the dev mailing list.
+Start a discussion on the dev mailing list.
 
 - Receiver: `dev@cloudberry.apache.org`
 - Subject:`[DISCUSS] Release Apache Cloudberry x.x.0`
@@ -25,14 +27,14 @@ Thanks,
 XXX
 ```
 
-If the discussion goes positive, you will need to prepare the release artifacts.
+If the discussion receives positive feedback, you will need to prepare the release artifacts.
 
 # Creating a Release Candidate
 
 ## Align the release branch commit and version info
 
-- You must make sure all the commits that wanted to be shipped have been cherry-picked to the release branch and passed all the CI tests.
-- You must make sure the version infos are correct:
+- You must make sure all commits intended for this release have been cherry-picked to the release branch and passed all the CI tests.
+- You must make sure the version information are correct:
   - For the Cloudberry core: you need to update the version info in the `configure.ac` and `pom.xml` files, then regenerate the `configure` file under Rocky Linux 9 using the command `autoconf`. You can take this commit as a reference: https://github.com/apache/cloudberry/pull/1564/changes
   - For the `cloudberry-backup`: you need to update the version info in the `VERSION` file. 
   - For the `cloudberry-pxf`：you need to update the version info in the `version` file. Example: https://github.com/apache/cloudberry-pxf/commit/59dcedd21e8867dcc133df6527b99b4fa4d7b977
@@ -69,7 +71,7 @@ We have a release script for cloudberry core, cloudberry-pxf and cloudberry-back
 Before going ahead, you can copy the latest [`cloudberry-release.sh`](https://github.com/apache/cloudberry/blob/main/devops/release/cloudberry-release.sh), [`cloudberry-pxf-release.sh`](https://github.com/apache/cloudberry-pxf/blob/main/package/cloudberry-pxf-release.sh), and [`cloudberry-backup-release.sh`](https://github.com/apache/cloudberry-backup/blob/main/cloudberry-backup-release.sh) to a new blank directory.
 
 > [!NOTE]
-> Since we have created the `git tag` manually in the above steps, so we need to add the option `--force-tag-reuse` to the following command to reuse the existed tags.
+> Since we have created the `git tag` manually in the above steps, so we need to add the option `--force-tag-reuse` to the following command to reuse the existing tags.
 
 Then, you can run the release scripts to generate the artifacts:
 
@@ -105,9 +107,9 @@ Then, you can run the release scripts to generate the artifacts:
 
 For more details, you can read [Release Staging Guide](https://github.com/apache/cloudberry/wiki/Release-Staging-Guide).
 
-## Verify on your local machine
+## Verify the release artifacts locally
 
-It's recommended you build the cloudberry core, cloudberry-backup and cloudberry-pxf on your local machine to see if all the components can be builded from source on different OSs (Rocky 8/9/10, Ubuntu 22.04/24.04, etc.)
+It's recommended you build the cloudberry core, cloudberry-backup and cloudberry-pxf on your local machine to verify that all components can be built successfully from source on different OSs (Rocky 8/9/10, Ubuntu 22.04/24.04, etc.)
 
 ## Upload to the `dist/dev/incubator/cloudberry`
 
@@ -121,7 +123,7 @@ cd cloudberry-dev
 mkdir -p x.x.0-incubating-rc1
 ```
 
-Then move all the artifacts and their signature and checksum files to the new directory, and upload to the Apache SVN site.
+Then copy or move all the artifacts and their signature and checksum files to the new directory, and upload to the Apache SVN site.
 
 ```
 svn status # check the file status
@@ -129,7 +131,7 @@ svn add x.x.x # add the new files
 svn commit -m "Adding the Apache Cloudberry x.x.0-rc1" # Upload to the ASF SVN site
 ```
 
-# Start a VOTE
+# Start a vote
 
 - Subject: `[VOTE] Release Apache Cloudberry (Incubating) x.x.0-rc1`
 - Body:
@@ -168,7 +170,7 @@ The GPG user ID(s): XXX XXXX <xxxxx@apache.org>
 
 ## How to Vote
 
-Please review the release and cast your vote below. If you are a PPMC member, please indicate whether your vote is binding. Also, that would be better to list the items you checked in your reply - it shows what you vote for.
+Please review the release and cast your vote below. If you are a PPMC member, please indicate whether your vote is binding. It is also helpful to list the items you verified when casting your vote in your reply - it shows what you vote for.
 
 [ ] +1 Approve the release
 [ ]  0 No opinion
