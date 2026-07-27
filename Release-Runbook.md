@@ -3,7 +3,7 @@
 
 This runbook describes the end-to-end release procedure for Apache Cloudberry (Incubating), from starting the release discussion to publishing the final release.
 
-# Prepare GPG Key (Optional, only for the first time setup)
+# Prepare GPG Key (Required only if you do not already have an Apache-approved GPG key.)
 
 Please refer to the [GPG Key Setup](https://github.com/apache/cloudberry/wiki/GPG-Key-Setup) page to create your GPG key and upload to the Apache. Each Release Manager only needs to create a GPG key once, which can be reused for subsequent releases.
 
@@ -33,9 +33,9 @@ If the discussion receives positive feedback, you will need to prepare the relea
 
 ## Align the release branch commit and version info
 
-- You must make sure all commits intended for this release have been cherry-picked to the release branch and passed all the CI tests.
+- You must make sure all commits intended for this release have been cherry-picked to the release branch and passed all the CI tests (GitHub Actions, and required branch protections).
 - You must make sure the version information are correct:
-  - For the Cloudberry core: you need to update the version info in the `configure.ac` and `pom.xml` files, then regenerate the `configure` file under Rocky Linux 9 using the command `autoconf`. You can take this commit as a reference: https://github.com/apache/cloudberry/pull/1564/changes
+  - For the Cloudberry core: you need to update the version info in the `configure.ac` and `pom.xml` files, then regenerate the `configure` file using the command `autoconf` (currently Rocky Linux 9). You can take this commit as a reference: https://github.com/apache/cloudberry/pull/1564/changes
   - For the `cloudberry-backup`: you need to update the version info in the `VERSION` file. 
   - For the `cloudberry-pxf`：you need to update the version info in the `version` file. Example: https://github.com/apache/cloudberry-pxf/commit/59dcedd21e8867dcc133df6527b99b4fa4d7b977
 
@@ -109,7 +109,12 @@ For more details, you can read [Release Staging Guide](https://github.com/apache
 
 ## Verify the release artifacts locally
 
-It's recommended you build the cloudberry core, cloudberry-backup and cloudberry-pxf on your local machine to verify that all components can be built successfully from source on different OSs (Rocky 8/9/10, Ubuntu 22.04/24.04, etc.)
+It's recommended you build the cloudberry core, cloudberry-backup and cloudberry-pxf on your local machine to verify:
+
+- The source artifacts can be untar
+- The components can be built successfully from source on different OSs (Rocky 8/9/10, Ubuntu 22.04/24.04, etc.)
+- The GPG key is right
+- The SHA512 is Ok
 
 ## Upload to the `dist/dev/incubator/cloudberry`
 
@@ -189,7 +194,7 @@ The vote is open for at least 72 hours and will close no earlier than March 8, 2
 [ ] All source files have appropriate ASF headers (excluding generated files and legacy files).
 [ ] Build completes successfully from source with clear instructions.
 
-More detail checklist, please refer to: https://github.com/apache/cloudberry/wiki/Source-Release-Checklist
+More detailed checklist, please refer to: https://github.com/apache/cloudberry/wiki/Source-Release-Checklist
 
 Build/Install guides (for reference):
 - cloudberry: https://cloudberry.apache.org/docs/deployment/quick-build#for-apache-cloudberry-XXX
@@ -281,10 +286,10 @@ On behalf of Apache Cloudberry (Incubating) community
 ```
 
 
-## RESULT VOTE
+## Announce the vote result
 
-general@incubator.apache.org
 
+- `general@incubator.apache.org`
 - Subject: `[RESULT] [VOTE] Release Apache Cloudberry (Incubating) 2.1.0-rc1`
 - Body:
 
@@ -311,7 +316,7 @@ We will proceed with publishing the approved artifacts and sending out the
 announcement soon.
 ```
 
-# Promote the RC to the final release
+# Publish the approved release
 
 ```
 ```
@@ -326,10 +331,10 @@ svn del -m "Archiving release 2.0.0" https://dist.apache.org/repos/dist/release/
 
 ## Generate the changelog
 
-## Update the Release Page
+## Update the website
 
 
-## Announce new Release
+## Announce the new Release
 
 - to:	`annouce@apache.org`
 - cc:	`general@incubator.apache.org`, `dev@cloudberry.apache.org`
@@ -383,14 +388,14 @@ On behalf of Apache Cloudberry (Incubating) Team
 
 # Follow-ups
 
-## Write an announcement blog
+## Publish an announcement blog post
 
 You can take the following blog posts as the reference to write your own announcement blog post:
 
 - [Apache Cloudberry (Incubating) 2.1.0 Released](https://cloudberry.apache.org/blog/announce-apache-cloudberry-2.1.0)
 - [Apache Cloudberry (Incubating) 2.0.0 Released](https://cloudberry.apache.org/blog/announce-apache-cloudberry-2.0.0)
 
-## Generate the convenience packages
+## Generate convenience binaries
 
 > [!Note]
 > There are no strong rules requiring you to generate the convenience packages along with the official Release. For Apache release, it only means the source tarball, not that it includes these convenience packages. But it would be better to provide these package behind one or two weeks after the official release.
