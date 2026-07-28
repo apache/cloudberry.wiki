@@ -77,7 +77,7 @@ Before going ahead, you can copy the latest [`cloudberry-release.sh`](https://gi
 > [!NOTE]
 > 1. Since we have created the `git tag` manually in the above steps, so we need to add the option `--force-tag-reuse` to the following command to reuse the existing tags.
 > 2. Please make sure you have cloned the repos to your local work directories
-> 3. The following operations all happens under the release branch (like `REL_2_STABLE`), not `main` branch
+> 3. The following operations all happens under the release branch (like `REL_2_STABLE`), not `main` branch; Please note `cloudberry-go-libs` has no release branch yet.
 
 Then, you can run the release scripts to generate the artifacts:
 
@@ -95,6 +95,13 @@ git submodule update --init --recursive
   --gpg-user your@apache.org
 ```
 
+Expected output files:
+```
+apache-cloudberry-x.x.0-incubating-src.tar.gz
+apache-cloudberry-x.x.0-incubating-src.tar.gz.asc
+apache-cloudberry-x.x.0-incubating-src.tar.gz.sha512
+```
+
 - cloudberry-pxf:
 
 ```
@@ -105,6 +112,13 @@ git submodule update --init --recursive
   --gpg-user your@apache.org
 ```
 
+Expected output files:
+```
+apache-cloudberry-pxf-x.x.0-incubating-src.tar.gz
+apache-cloudberry-pxf-x.x.0-incubating-src.tar.gz.asc
+apache-cloudberry-pxf-x.x.0-incubating-src.tar.gz.sha512
+```
+
 - cloudberry-backup:
 
 ```
@@ -113,6 +127,13 @@ git submodule update --init --recursive
   --force-tag-reuse \
   --repo ~/cloudberry-backup \
   --gpg-user your@apache.org
+```
+
+Expected output files:
+```
+apache-cloudberry-backup-2.2.0-incubating-src.tar.gz
+apache-cloudberry-backup-2.2.0-incubating-src.tar.gz.asc
+apache-cloudberry-backup-2.2.0-incubating-src.tar.gz.sha512
 ```
 
 For more details, you can read [Release Staging Guide](https://github.com/apache/cloudberry/wiki/Release-Staging-Guide).
