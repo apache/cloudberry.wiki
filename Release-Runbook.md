@@ -13,7 +13,7 @@ Start a discussion on the dev mailing list.
 
 - Receiver: `dev@cloudberry.apache.org`
 - Subject:`[DISCUSS] Release Apache Cloudberry x.x.0`
-- Body:
+- Body template:
 
 ```
 Hello, Apache Cloudberry Community,
@@ -139,7 +139,7 @@ svn commit -m "Adding the Apache Cloudberry x.x.0-rc1" # Upload to the ASF SVN s
 # Start a vote
 
 - Subject: `[VOTE] Release Apache Cloudberry (Incubating) x.x.0-rc1`
-- Body:
+- Body template:
 
 ```
 Hi all,
@@ -220,7 +220,7 @@ XXXX
 ## RC1
 
 - Subject: `[VOTE] Release Apache Cloudberry (Incubating) x.x.0-rc1`
-- Body:
+- Body template:
 
 ```
 Hello Incubator Community,
@@ -291,7 +291,7 @@ On behalf of Apache Cloudberry (Incubating) community
 
 - `general@incubator.apache.org`
 - Subject: `[RESULT] [VOTE] Release Apache Cloudberry (Incubating) 2.1.0-rc1`
-- Body:
+- Body template:
 
 ```
 Hello Incubator Community,
@@ -339,7 +339,7 @@ svn del -m "Archiving release 2.0.0" https://dist.apache.org/repos/dist/release/
 - to:	`annouce@apache.org`
 - cc:	`general@incubator.apache.org`, `dev@cloudberry.apache.org`
 - subject: `[ANNOUNCE] Apache Cloudberry (Incubating) x.x.0 released`
-- body:
+- body template:
 
 ```
 The Apache Cloudberry (Incubating) community is pleased to announce the release of Apache Cloudberry (Incubating) version x.x.0.
