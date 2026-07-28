@@ -163,11 +163,12 @@ Then copy or move all the artifacts and their signature and checksum files to th
 
 ```
 svn status # check the file status
-svn add x.x.x # add the new files
+svn add x.x.0-incubating-rc1/* # add the new files
+svn status # check the latest status
 svn commit -m "Adding Apache Cloudberry x.x.0-incubating-rc1" # Upload to the ASF SVN site
 ```
 
-Once finishing the uploading, you can visit the URL to see all the artifacts: https://dist.apache.org/repos/dist/dev/incubator/cloudberry.
+Once finishing the uploading, you can visit the URL to see all the artifacts and make sure all the artifacts are uploaded correctly: https://dist.apache.org/repos/dist/dev/incubator/cloudberry.
 
 # 1st phase vote: Vote on Cloudberry community
 
@@ -393,12 +394,7 @@ announcement soon.
 # Publish the approved release
 
 ```
-```
-
-# Remove the old release
-
-```bash
-svn del -m "Archiving release 2.0.0" https://dist.apache.org/repos/dist/release/incubator/cloudberry/2.0.0-incubating/
+svn mv https://dist.apache.org/repos/dist/dev/incubator/cloudberry/x.x.0-incubating-rc1 https://dist.apache.org/repos/dist/release/incubator/cloudberry/x.x.0-incubating -m "Promote Apache Cloudberry (Incubating) x.x.0-rc1 to x.x.0 after IPMC vote passed"
 ```
 
 # Update the Release Page
@@ -410,7 +406,7 @@ svn del -m "Archiving release 2.0.0" https://dist.apache.org/repos/dist/release/
 
 ## Announce the new Release
 
-- to:	`annouce@apache.org`
+- to:	`announce@apache.org`
 - cc:	`general@incubator.apache.org`, `dev@cloudberry.apache.org`
 - subject: `[ANNOUNCE] Apache Cloudberry (Incubating) x.x.0 released`
 - body template:
@@ -462,6 +458,16 @@ On behalf of Apache Cloudberry (Incubating) Team
 
 # Follow-ups
 
+## Remove the old release
+
+Once we have a new version final release, then we can remove the old releases if any. We only need the latest release in the `/dist/release/incubator/cloudberry`, and older releases will be available through the Apache archive.
+
+For example, we have the 2.1.0 as the latest release, then we can remove the 2.0.0:
+
+```bash
+svn del -m "Archiving release 2.0.0" https://dist.apache.org/repos/dist/release/incubator/cloudberry/2.0.0-incubating/
+```
+
 ## Publish an announcement blog post
 
 You can take the following blog posts as the reference to write your own announcement blog post:
@@ -474,4 +480,4 @@ You can take the following blog posts as the reference to write your own announc
 > [!Note]
 > There are no strong rules requiring you to generate the convenience packages along with the official Release. For Apache release, it only means the source tarball, not that it includes these convenience packages. But it would be better to provide these package behind one or two weeks after the official release.
 
-You can follow the [Convenience Binaries (Workflow)](https://github.com/apache/cloudberry/wiki/Convenience-Binaries-(Workflow)) page to generate the convenience packages for the core Cloudberry, cloudberry-backup and cloudberry-pxf.
+You can follow the [Convenience Binaries (Workflow)](https://github.com/apache/cloudberry/wiki/Convenience-Binaries-(Workflow)) page to generate the convenience packages for the Cloudberry core, `cloudberry-backup` and `cloudberry-pxf`.
