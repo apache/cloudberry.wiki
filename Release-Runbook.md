@@ -34,7 +34,7 @@ If the discussion receives positive feedback, you will need to prepare the relea
 ## Align the release branch commit and version info
 
 - You must make sure all commits intended for this release have been cherry-picked to the release branch and passed all the CI tests (GitHub Actions, and required branch protections).
-- You must make sure the version information are correct in the **release branch**:
+- You must make sure the version information are correct in the **release branch** (like `REL_2_STABLE`):
   - For the Cloudberry core: you need to update the version info in the `configure.ac` and `pom.xml` files, then regenerate the `configure` file using the command `autoconf` (currently Rocky Linux 9). 
     - You can take this commit as a reference: https://github.com/apache/cloudberry/pull/1564/changes
   - For the `cloudberry-backup`: you need to update the version info in the `VERSION` file. 
@@ -70,18 +70,24 @@ git push origin x.x.0-incubating-rc1
 
 ## Generate the artifacts
 
-We have a release script for cloudberry core, cloudberry-pxf and cloudberry-backup.
+We have a release script for cloudberry core, `cloudberry-pxf`, `cloudberry-backup` and `cloudberry-go-libs`.
 
-Before going ahead, you can copy the latest [`cloudberry-release.sh`](https://github.com/apache/cloudberry/blob/main/devops/release/cloudberry-release.sh), [`cloudberry-pxf-release.sh`](https://github.com/apache/cloudberry-pxf/blob/main/package/cloudberry-pxf-release.sh), and [`cloudberry-backup-release.sh`](https://github.com/apache/cloudberry-backup/blob/main/cloudberry-backup-release.sh) to a new blank directory.
+Before going ahead, you can copy the latest [`cloudberry-release.sh`](https://github.com/apache/cloudberry/blob/main/devops/release/cloudberry-release.sh), [`cloudberry-pxf-release.sh`](https://github.com/apache/cloudberry-pxf/blob/main/package/cloudberry-pxf-release.sh), [`cloudberry-backup-release.sh`](https://github.com/apache/cloudberry-backup/blob/main/cloudberry-backup-release.sh) and [`cloudberry-go-libs-release.sh`](https://github.com/apache/cloudberry-go-libs/blob/main/cloudberry-go-libs-release.sh) to a new work directory.
 
 > [!NOTE]
-> Since we have created the `git tag` manually in the above steps, so we need to add the option `--force-tag-reuse` to the following command to reuse the existing tags.
+> 1. Since we have created the `git tag` manually in the above steps, so we need to add the option `--force-tag-reuse` to the following command to reuse the existing tags.
+> 2. Please make sure you have cloned the repos to your local work directories
+> 3. The following operations all happens under the release branch (like `REL_2_STABLE`), not `main` branch
 
 Then, you can run the release scripts to generate the artifacts:
 
 - Cloudberry core:
 
 ```
+# Make sure initialize submodules for cloudberry core
+# Or else you will face an error when generating the artifact
+git submodule update --init --recursive
+
 ./cloudberry-release.sh --stage \
   --tag x.x.0-incubating-rc1 \
   --force-tag-reuse \
