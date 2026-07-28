@@ -397,12 +397,25 @@ announcement soon.
 svn mv https://dist.apache.org/repos/dist/dev/incubator/cloudberry/x.x.0-incubating-rc1 https://dist.apache.org/repos/dist/release/incubator/cloudberry/x.x.0-incubating -m "Promote Apache Cloudberry (Incubating) x.x.0-rc1 to x.x.0 after IPMC vote passed"
 ```
 
-# Update the Release Page
+Once finishing the operation, you can visit the URL to see if the operation is successful: https://dist.apache.org/repos/dist/release/incubator/cloudberry/.
+
+# Announce the new Release
+
+## Add the final tags to the release branch
+
+Just as we did in the step [Creating a tag](#creating-a-tag), we need to create the final release tag for the commits in each repos' release branch:
+
+```
+git tag -a x.x.0-incubating 2ffcxxxxx -m "Apache Cloudberry (Incubating) x.x.0-incubating Final Release"
+```
 
 ## Generate the changelog
 
+You can refer to [Release Changelog](https://github.com/apache/cloudberry/wiki/Release-Changelog) to generate a changelog between two versions. Then upload to the site: https://github.com/apache/cloudberry-site/tree/main/src/pages/releases.
+
 ## Update the website
 
+We need to update the release page on the website: https://github.com/apache/cloudberry-site/blob/main/src/pages/releases/index.md.
 
 ## Announce the new Release
 
@@ -455,6 +468,9 @@ compliance with ASF processes and governance.
 XXX XX
 On behalf of Apache Cloudberry (Incubating) Team
 ```
+
+## Create a GitHub Release
+
 
 # Follow-ups
 
