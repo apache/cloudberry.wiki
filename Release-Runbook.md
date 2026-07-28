@@ -64,7 +64,7 @@ git log -n 1
 git cat-file -p x.x.0-incubating-rc1
 git describe
 
-# Push to the repo
+# Push to the upstream repo and then you can view the latest tag on GitHub
 git push origin x.x.0-incubating-rc1
 ```
 
