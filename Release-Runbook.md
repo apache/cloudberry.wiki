@@ -529,6 +529,6 @@ You can take the following blog posts as the reference to write your own announc
 ## Generate convenience binaries
 
 > [!Note]
-> There are no strong rules requiring you to generate the convenience packages along with the official Release. For Apache release, it only means the source tarball, not that it includes these convenience packages. But it would be better to provide these package behind one or two weeks after the official release.
+> There are no strong rules requiring you to generate the convenience packages along with the official Release. For Apache release, it only means the source tarball, not that it includes these convenience packages. But it would be better to provide these package behind one  week after the official release. It's crazy that we even can use the follow convenience binaries workflow to generate the packages in **1 day** (I'm sure)!
 
 You can follow the [Convenience Binaries (Workflow)](https://github.com/apache/cloudberry/wiki/Convenience-Binaries-(Workflow)) page to generate the convenience packages for the Cloudberry core, `cloudberry-backup` and `cloudberry-pxf`.
