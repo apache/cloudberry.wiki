@@ -34,10 +34,12 @@ If the discussion receives positive feedback, you will need to prepare the relea
 ## Align the release branch commit and version info
 
 - You must make sure all commits intended for this release have been cherry-picked to the release branch and passed all the CI tests (GitHub Actions, and required branch protections).
-- You must make sure the version information are correct:
-  - For the Cloudberry core: you need to update the version info in the `configure.ac` and `pom.xml` files, then regenerate the `configure` file using the command `autoconf` (currently Rocky Linux 9). You can take this commit as a reference: https://github.com/apache/cloudberry/pull/1564/changes
+- You must make sure the version information are correct in the **release branch**:
+  - For the Cloudberry core: you need to update the version info in the `configure.ac` and `pom.xml` files, then regenerate the `configure` file using the command `autoconf` (currently Rocky Linux 9). 
+    - You can take this commit as a reference: https://github.com/apache/cloudberry/pull/1564/changes
   - For the `cloudberry-backup`: you need to update the version info in the `VERSION` file. 
-  - For the `cloudberry-pxf`：you need to update the version info in the `version` file. Example: https://github.com/apache/cloudberry-pxf/commit/59dcedd21e8867dcc133df6527b99b4fa4d7b977
+  - For the `cloudberry-pxf`：you need to update the version info in the `version` file. 
+    - Example: https://github.com/apache/cloudberry-pxf/commit/59dcedd21e8867dcc133df6527b99b4fa4d7b977
 
 ## Creating a tag
 
@@ -53,7 +55,9 @@ git clone git@github.com:apache/cloudberry.git
 git checkout REL_2_STABLE
 
 # Create the tag with the latest commit SHA
-git tag -a x.x.0-rc1 2ffc7e60dd4xxxxx -m "Apache Cloudberry (Incubating) x.x.0-incubating-rc1 Release Candidate"
+# You can use the latest commit SHA to replace 2ffcxxxxx
+git tag -a x.x.0-incubating-rc1 2ffcxxxxx -m "Apache Cloudberry (Incubating) x.x.0-incubating-rc1 Release Candidate"
+
 
 # verify the tag info
 git log -n 1
