@@ -52,20 +52,20 @@ We take the example of creating an RC tag for the cloudberry core.
 git clone git@github.com:apache/cloudberry.git
 
 # Check out the target release branch
+cd cloudberry/
 git checkout REL_2_STABLE
 
 # Create the tag with the latest commit SHA
 # You can use the latest commit SHA to replace 2ffcxxxxx
 git tag -a x.x.0-incubating-rc1 2ffcxxxxx -m "Apache Cloudberry (Incubating) x.x.0-incubating-rc1 Release Candidate"
 
-
 # verify the tag info
 git log -n 1
-git cat-file -p x.x.0-rc1
+git cat-file -p x.x.0-incubating-rc1
 git describe
 
 # Push to the repo
-git push origin x.x.0-rc1
+git push origin x.x.0-incubating-rc1
 ```
 
 ## Generate the artifacts
