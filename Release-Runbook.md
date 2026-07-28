@@ -471,6 +471,41 @@ On behalf of Apache Cloudberry (Incubating) Team
 
 ## Create a GitHub Release
 
+1. Click [here](https://github.com/apache/cloudberry/releases/new) to create a new release.
+2. Pick the git tag of this release version from the dropdown menu.
+3. Make sure the branch target is the release branch `REL_2_STABLE`.
+4. Copy the following template to the body:
+
+```
+> [!NOTE]
+> Apache Cloudberry is an effort undergoing incubation at The Apache
+Software Foundation (ASF), sponsored by the Apache
+Incubator. Incubation is required of all newly accepted projects until
+a further review indicates that the infrastructure, communications,
+and decision making process have stabilized in a manner consistent
+with other successful ASF projects. While incubation status is not
+necessarily a reflection of the completeness or stability of the code,
+it does indicate that the project has yet to be fully endorsed by the
+ASF.
+
+## Download
+
+- Official Download: https://cloudberry.apache.org/releases#releases
+- Changelog: https://cloudberry.apache.org/releases/x.x.0-incubating/#apache-cloudberry-xxx
+
+## Convenience binaries
+
+Convenience binaries are now available in the **Assets** section of this page. After downloading, please verify the signatures and checksums of the downloaded files as described in [Official Download](https://cloudberry.apache.org/releases). If you encounter any installation issues or have questions, feel free to reach out to us at [dev@cloudberry.apache.org](mailto:dev@cloudberry.apache.org).
+
+## Contributors Team
+
+> @xxx, @xxx, @xxxx
+
+**Full Changelog**: https://github.com/apache/cloudberry/compare/x.x.0-incubating...x.x.0-incubating
+```
+
+5. Publish the release.
+
 
 # Follow-ups
 
