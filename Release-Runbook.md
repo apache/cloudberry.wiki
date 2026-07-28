@@ -164,8 +164,10 @@ Then copy or move all the artifacts and their signature and checksum files to th
 ```
 svn status # check the file status
 svn add x.x.x # add the new files
-svn commit -m "Adding the Apache Cloudberry x.x.0-rc1" # Upload to the ASF SVN site
+svn commit -m "Adding Apache Cloudberry x.x.0-incubating-rc1" # Upload to the ASF SVN site
 ```
+
+Once finishing the uploading, you can visit the URL to see all the artifacts: https://dist.apache.org/repos/dist/dev/incubator/cloudberry.
 
 # Start a vote
 
