@@ -169,8 +169,13 @@ svn commit -m "Adding Apache Cloudberry x.x.0-incubating-rc1" # Upload to the AS
 
 Once finishing the uploading, you can visit the URL to see all the artifacts: https://dist.apache.org/repos/dist/dev/incubator/cloudberry.
 
-# Start a vote
+# 1st phase vote: Vote on Cloudberry community
 
+1. Vote on Cloudberry Dev mailing list 
+
+> **Example case**: https://lists.apache.org/thread/f1wyc9sjxg5rt4comdgfsfp2vtpm5mqf. 
+
+- Receiver: `dev@cloudberry.apache.org`
 - Subject: `[VOTE] Release Apache Cloudberry (Incubating) x.x.0-rc1`
 - Body template:
 
@@ -181,7 +186,7 @@ I would like to call a VOTE to release Apache Cloudberry (Incubating) x.x.0-rc1.
 
 ## Release Candidate Artifacts
 
-This vote covers the source release artifacts for Apache Cloudberry (Incubating) x.x.0-rc1, including the main Cloudberry project and the two components cloudberry-backup and cloudberry-pxf.
+This vote covers the source release artifacts for Apache Cloudberry (Incubating) x.x.0-rc1, including the core Cloudberry project and the components cloudberry-backup and cloudberry-pxf.
 
 Staged release artifacts:
 https://dist.apache.org/repos/dist/dev/incubator/cloudberry/x.x.0-incubating-rc1/
@@ -202,19 +207,19 @@ Git tag & commit for the release:
 KEYS file:
 https://downloads.apache.org/incubator/cloudberry/KEYS
 
-GPG signature key: 9A36AA272348A20XXXXXXXXXX
+GPG signature key: 9A36AA272348A20XXXXXXXXXX(/*Your own GPG key*/)
 
-The GPG user ID(s): XXX XXXX <xxxxx@apache.org>
+The GPG user ID(s): XXX XXXX <yourid@apache.org>
 
 ## How to Vote
 
-Please review the release and cast your vote below. If you are a PPMC member, please indicate whether your vote is binding. It is also helpful to list the items you verified when casting your vote in your reply - it shows what you vote for.
+Please review the release and cast your vote below. If you are a PPMC member, please indicate whether your vote is binding. Also, it is helpful to list the items you verified when casting your vote in your reply - it shows what you vote for.
 
 [ ] +1 Approve the release
 [ ]  0 No opinion
 [ ] -1 Disapprove (please explain why)
 
-The vote is open for at least 72 hours and will close no earlier than March 8, 2026 at 08:00 UTC.
+The vote is open for at least 72 hours and will close no earlier than March X, 2026 at 08:00 UTC.
 
 ## Checklist for reference:
 
@@ -227,7 +232,8 @@ The vote is open for at least 72 hours and will close no earlier than March 8, 2
 [ ] All source files have appropriate ASF headers (excluding generated files and legacy files).
 [ ] Build completes successfully from source with clear instructions.
 
-More detailed checklist, please refer to: https://github.com/apache/cloudberry/wiki/Source-Release-Checklist
+More detailed checklist, please refer to: 
+https://github.com/apache/cloudberry/wiki/Source-Release-Checklist
 
 Build/Install guides (for reference):
 - cloudberry: https://cloudberry.apache.org/docs/deployment/quick-build#for-apache-cloudberry-XXX
@@ -236,7 +242,8 @@ Build/Install guides (for reference):
 
 ## GPG Signature and SHA512 checksums Verification Instructions
 
-Please refer to our step-by-step guide: https://cloudberry.apache.org/releases/#verifying-releases
+Please refer to our step-by-step guide: 
+https://cloudberry.apache.org/releases/#verifying-releases
 
 ## About Convenience Binaries
 
@@ -248,20 +255,55 @@ Best,
 XXXX
 ```
 
-# Send to Apache Incubator Mailing list
+2. Share the Vote result:
 
-## RC1
+> **Example case**: https://lists.apache.org/thread/yds1mkcn3v0c4xmdzh897xwnpdobgcnf
 
+- Receiver: `dev@cloudberry.apache.org`
+- Subject: `[RESULT] [VOTE] Release Apache Cloudberry (Incubating) x.x.0-rc1`
+- Body template:
+
+```
+Hi all,
+
+The vote to release Apache Cloudberry (Incubating) x.x.0-rc1 has now closed.
+
+The result is PASSED with the following votes:
+
++1 (binding) – N
+- XXXXX
+- XXXXX
+- XXXXX
+
+0 votes – 0
+-1 votes – 0
+
+With /*N*/ binding +1 votes and no objections, the PPMC has approved the release of Apache Cloudberry (Incubating) x.x.0-rc1.
+
+The next step is to bring this release candidate to the Apache Incubator community for a vote on the general@incubator.apache.org mailing list for IPMC approval.
+
+Thanks to everyone who reviewed and voted!
+
+Best,
+XXXX
+```
+
+# 2rd phase vote: Vote in Apache Incubator community
+
+1. Vote on Apache Incubator community mailing list
+
+> **Example case**: https://lists.apache.org/thread/pxcqfrbl8bdp256yxtxx5zr60y79nrkn
+
+- Receiver: `general@incubator.apache.org`
 - Subject: `[VOTE] Release Apache Cloudberry (Incubating) x.x.0-rc1`
 - Body template:
 
 ```
 Hello Incubator Community,
 
-This is a call for vote to release Apache Cloudberry (Incubating) x.x.0-rc1.
+This is a call for a vote to release Apache Cloudberry (Incubating) x.x.0-rc1.
 
 The Apache Cloudberry (Incubating) community has voted to release version x.x.0-rc1. We now kindly request the Incubator PMC's approval.
-
 
 Community vote thread:
 https://lists.apache.org/thread/xxxxxxx
@@ -269,14 +311,13 @@ https://lists.apache.org/thread/xxxxxxx
 Vote result thread:
 https://lists.apache.org/thread/xxxxxxx
 
-
 Release candidate artifacts:
-https://dist.apache.org/repos/dist/dev/incubator/cloudberry/x.x.x-incubating-rc1/
+https://dist.apache.org/repos/dist/dev/incubator/cloudberry/x.x.0-incubating-rc1/
 
 Git tag & commit for the release:
-- https://github.com/apache/cloudberry/tree/x.x.0-incubating-rc1 (bdf90c5)
-- https://github.com/apache/cloudberry-backup/tree/x.x.0-incubating-rc1 (c909fbe)
-- https://github.com/apache/cloudberry-pxf/tree/x.x.0-incubating-rc1 (59dcedd)
+- https://github.com/apache/cloudberry/tree/x.x.0-incubating-rc1 (bdf90c5xxx)
+- https://github.com/apache/cloudberry-backup/tree/x.x.0-incubating-rc1 (c909fbexxx)
+- https://github.com/apache/cloudberry-pxf/tree/x.x.0-incubating-rc1 (59dceddxxx)
 
 The artifacts have been signed with key [9A36AA272348A207E19xxxxxxxxx], corresponding to xxxx@apache.org, available here: https://downloads.apache.org/incubator/cloudberry/KEYS
 
@@ -310,20 +351,20 @@ https://github.com/apache/cloudberry-pxf/blob/x.x.0-incubating-rc1/README.md
 - cloudberry-backup:
 https://github.com/apache/cloudberry-backup/blob/x.x.0-incubating-rc1/README.md
 
-
 To learn more about Apache Cloudberry (incubating) , please see https://cloudberry.apache.org/
 
-Thanks,
+
+Best,
 XXXX
 On behalf of Apache Cloudberry (Incubating) community
 ```
 
+2. Share the vote result
 
-## Announce the vote result
-
+> Example case: https://lists.apache.org/thread/j9yoh66yx9j1ccdgqpys7blhoyqzshh7
 
 - `general@incubator.apache.org`
-- Subject: `[RESULT] [VOTE] Release Apache Cloudberry (Incubating) 2.1.0-rc1`
+- Subject: `[RESULT] [VOTE] Release Apache Cloudberry (Incubating) x.x.0-rc1`
 - Body template:
 
 ```
