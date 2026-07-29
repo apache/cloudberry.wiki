@@ -3,11 +3,24 @@
 
 This runbook describes the end-to-end release procedure for Apache Cloudberry (Incubating), from starting the release discussion to publishing the final release.
 
+# Release Roles and Responsibilities
+
+The Release Manager (RM) is responsible for coordinating the release process, including preparing release candidates, managing votes, publishing approved artifacts, and sending release announcements.
+
+The RM does not decide whether a release is accepted. The release approval is determined through the Cloudberry community and Incubator PMC voting process.
+
+Before starting the release, make sure you have:
+
+- Apache account
+- Committer access to required repositories
+- GPG key published to Apache KEYS
+- SVN access to dist.apache.org
+
 # Prepare GPG Key (Required only if you do not already have an Apache-approved GPG key.)
 
-Please refer to the [GPG Key Setup](https://github.com/apache/cloudberry/wiki/GPG-Key-Setup) page to create your GPG key and upload to the Apache. Each Release Manager only needs to create a GPG key once, which can be reused for subsequent releases.
+Please refer to the [GPG Key Setup](https://github.com/apache/cloudberry/wiki/GPG-Key-Setup) page to create your GPG key and upload to the Apache infrastructure. Each Release Manager only needs to create a GPG key once, which can be reused for subsequent releases. If it is set up, you can see your own key here: https://downloads.apache.org/incubator/cloudberry/KEYS.
 
-# Starting discussion about the new release
+# Starting the Release Discussion
 
 Start a discussion on the dev mailing list.
 
@@ -27,7 +40,7 @@ Thanks,
 XXX
 ```
 
-If the discussion receives positive feedback, you will need to prepare the release artifacts.
+If there are no objections and the community agrees to proceed, the Release Manager can start preparing the release candidate.w
 
 # Creating a Release Candidate
 
@@ -45,7 +58,11 @@ If the discussion receives positive feedback, you will need to prepare the relea
 
 If you want to ship the new release with other components, like `cloudberry-pxf`, `cloudberry-backup`, or `cloudberry-go-libs`, besides the cloudberry core, you need to create the RC tags for each of them.
 
-We take the example of creating an RC tag for the cloudberry core.
+Common rules for the tag:
+- Release candidate tag: `x.x.0-incubating-rcN`
+- Final release tag: `x.x.0-incubating`
+
+We take the example of creating an RC1 tag for the cloudberry core.
 
 ```bash
 # Clone the source using the SSH
@@ -144,8 +161,13 @@ It's recommended you build the cloudberry core, cloudberry-backup and cloudberry
 
 - The source artifacts can be untar
 - The components can be built successfully from source on different OSs (Rocky 8/9/10, Ubuntu 22.04/24.04, etc.)
-- The GPG key is right
-- The SHA512 is Ok
+- The GPG key is right: 
+  - Verify individually: `gpg --verify apache-cloudberry-x.x.0-incubating-src.tar.gz.asc apache-cloudberry-x.x.0-incubating-src.tar.gz`
+  - Verify all at once: `for i in *.tar.gz; do echo "Verifying $i"; gpg --verify $i.asc $i; done`
+- The SHA512 is Ok: 
+  - Verify individually: `sha512sum -c apache-cloudberry-x.x.0-incubating-src.tar.gz.sha512`
+  - Verify all at once: `for i in *.tar.gz; do echo "Checking $i"; sha512sum -c $i.sha512; done`
+- Run Apache RAT check to verify source license headers: `mvn apache-rat:check`
 
 ## Upload to the `dist/dev/incubator/cloudberry`
 
@@ -170,7 +192,7 @@ svn commit -m "Adding Apache Cloudberry x.x.0-incubating-rc1" # Upload to the AS
 
 Once finishing the uploading, you can visit the URL to see all the artifacts and make sure all the artifacts are uploaded correctly: https://dist.apache.org/repos/dist/dev/incubator/cloudberry.
 
-# 1st phase vote: Vote on Cloudberry community
+# First Phase Vote: Vote in the Cloudberry Community
 
 1. Vote on Cloudberry Dev mailing list 
 
@@ -248,7 +270,7 @@ https://cloudberry.apache.org/releases/#verifying-releases
 
 ## About Convenience Binaries
 
-After this source release vote passes and the release is published, we plan to provide optional convenience binary packages via GitHub Releases for easier testing. These binaries are not part of this vote and are not ASF release artifacts.
+After this source release vote passes and the release is published, we plan to provide optional convenience binaries via GitHub Releases for easier testing. These binaries are not part of this vote and are not ASF release artifacts.
 
 Thanks for reviewing and voting!
 
@@ -289,7 +311,7 @@ Best,
 XXXX
 ```
 
-# 2rd phase vote: Vote in Apache Incubator community
+# Second Phase Vote: Vote in the Apache Incubator Community
 
 1. Vote on Apache Incubator community mailing list
 
@@ -347,10 +369,8 @@ https://github.com/apache/cloudberry/wiki/Source-Release-Checklist
 
 Build/Install guides (for reference):
 - cloudberry: https://cloudberry.apache.org/docs/deployment/quick-build#for-apache-cloudberry-XX0
-- cloudberry-pxf:
-https://github.com/apache/cloudberry-pxf/blob/x.x.0-incubating-rc1/README.md
-- cloudberry-backup:
-https://github.com/apache/cloudberry-backup/blob/x.x.0-incubating-rc1/README.md
+- cloudberry-pxf: https://github.com/apache/cloudberry-pxf/blob/x.x.0-incubating-rc1/README.md
+- cloudberry-backup: https://github.com/apache/cloudberry-backup/blob/x.x.0-incubating-rc1/README.md
 
 To learn more about Apache Cloudberry (incubating) , please see https://cloudberry.apache.org/
 
@@ -392,6 +412,8 @@ announcement soon.
 ```
 
 # Publish the approved release
+
+Maybe we have a few release candidates for release. We need to promote only the voted RC (release candidate) directory after the incubator vote has passed.
 
 ```
 svn mv https://dist.apache.org/repos/dist/dev/incubator/cloudberry/x.x.0-incubating-rc1 https://dist.apache.org/repos/dist/release/incubator/cloudberry/x.x.0-incubating -m "Promote Apache Cloudberry (Incubating) x.x.0-rc1 to x.x.0 after IPMC vote passed"
@@ -519,6 +541,9 @@ For example, we have the 2.1.0 as the latest release, then we can remove the 2.0
 svn del -m "Archiving release 2.0.0" https://dist.apache.org/repos/dist/release/incubator/cloudberry/2.0.0-incubating/
 ```
 
+## Remove the old RCs
+
+
 ## Publish an announcement blog post
 
 You can take the following blog posts as the reference to write your own announcement blog post:
@@ -529,6 +554,6 @@ You can take the following blog posts as the reference to write your own announc
 ## Generate convenience binaries
 
 > [!Note]
-> There are no strong rules requiring you to generate the convenience packages along with the official Release. For Apache release, it only means the source tarball, not that it includes these convenience packages. But it would be better to provide these package behind one  week after the official release. It's crazy that we even can use the follow convenience binaries workflow to generate the packages in **1 day** (I'm sure)!
+> There are no strict rules requiring you to create convenience binaries alongside the official release for Apache. For the Apache release, this only means providing the source tarball and not including these convenience binaries in it. However, it would be preferable to provide these convenience binaries one week after the official release, as these convenience binary workflows can significantly reduce the amount of time required to create packages to a few hours.
 
-You can follow the [Convenience Binaries (Workflow)](https://github.com/apache/cloudberry/wiki/Convenience-Binaries-(Workflow)) page to generate the convenience packages for the Cloudberry core, `cloudberry-backup` and `cloudberry-pxf`.
+You can follow the [Convenience Binaries (Workflow)](https://github.com/apache/cloudberry/wiki/Convenience-Binaries-(Workflow)) page to generate the convenience binaries for the Cloudberry core, `cloudberry-backup` and `cloudberry-pxf`.
