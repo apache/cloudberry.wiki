@@ -300,7 +300,7 @@ Best,
 XXXX
 ```
 
-2. Share the Vote result:
+2. Close the vote with the result:
 
 > **Example case**: https://lists.apache.org/thread/yds1mkcn3v0c4xmdzh897xwnpdobgcnf
 
@@ -402,7 +402,7 @@ XXXX
 On behalf of Apache Cloudberry (Incubating) community
 ```
 
-2. Share the vote result
+2. Close the vote with the result
 
 > Example case: https://lists.apache.org/thread/j9yoh66yx9j1ccdgqpys7blhoyqzshh7
 
