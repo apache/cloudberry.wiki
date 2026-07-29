@@ -20,7 +20,7 @@ flowchart LR
     subgraph Post-release
         direction TB
         I[Publish Release<br/>Promote to dist/release]
-        I --> J[Post-release Tasks<br/>Git Tag · Website · ANNOUNCE<br/>GitHub Release · Cleanup]
+        I --> J[Post-release Tasks<br/>Git Tag · Website · ANNOUNCE<br/>GitHub Release<br/>Generate binaries]
         J --> K([Done])
     end
 ```
