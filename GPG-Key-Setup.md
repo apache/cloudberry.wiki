@@ -144,3 +144,6 @@ cat KEYS | gpg --import-options show-only
 svn commit -m "add gpg key for YOURNAME"  # Maybe you are asked to enter your apache username and password
 ```
 
+## Check your key
+
+If it is set up, your own public key will be listed here: https://downloads.apache.org/incubator/cloudberry/KEYS.
