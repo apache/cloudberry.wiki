@@ -46,7 +46,7 @@ Please refer to the [GPG Key Setup](https://github.com/apache/cloudberry/wiki/GP
 
 Start a discussion on the dev mailing list.
 
-- Receiver: `dev@cloudberry.apache.org`
+- To: `dev@cloudberry.apache.org`
 - Subject:`[DISCUSS] Release Apache Cloudberry x.x.0`
 - Body template:
 
@@ -220,7 +220,7 @@ Once finishing the uploading, you can visit the URL to see all the artifacts and
 
 > **Example case**: https://lists.apache.org/thread/f1wyc9sjxg5rt4comdgfsfp2vtpm5mqf. 
 
-- Receiver: `dev@cloudberry.apache.org`
+- To: `dev@cloudberry.apache.org`
 - Subject: `[VOTE] Release Apache Cloudberry (Incubating) x.x.0-rc1`
 - Body template:
 
@@ -304,7 +304,7 @@ XXXX
 
 > **Example case**: https://lists.apache.org/thread/yds1mkcn3v0c4xmdzh897xwnpdobgcnf
 
-- Receiver: `dev@cloudberry.apache.org`
+- To: `dev@cloudberry.apache.org`
 - Subject: `[RESULT] [VOTE] Release Apache Cloudberry (Incubating) x.x.0-rc1`
 - Body template:
 
@@ -339,7 +339,7 @@ XXXX
 
 > **Example case**: https://lists.apache.org/thread/pxcqfrbl8bdp256yxtxx5zr60y79nrkn
 
-- Receiver: `general@incubator.apache.org`
+- To: `general@incubator.apache.org`
 - Subject: `[VOTE] Release Apache Cloudberry (Incubating) x.x.0-rc1`
 - Body template:
 
