@@ -134,7 +134,7 @@ git submodule update --init --recursive
   --gpg-user your@apache.org
 ```
 
-Expected output files:
+Expected output files (**.tar.gz, .tar.gz.asc, and .tar.gz.sha512** will all be uploaded to the `dist/dev/incubator/cloudberry`.):
 ```
 apache-cloudberry-x.x.0-incubating-src.tar.gz
 apache-cloudberry-x.x.0-incubating-src.tar.gz.asc
