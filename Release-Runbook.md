@@ -1,7 +1,42 @@
-> [!NOTE]
-> This document is still a work in progress.
-
 This runbook describes the end-to-end release procedure for Apache Cloudberry (Incubating), from starting the release discussion to publishing the final release.
+
+```mermaid
+flowchart LR
+    A([Start])
+
+    A --> B[Release Discussion<br/>DISCUSS on dev@]
+
+    B --> C[Prepare Release Candidate<br/>Update version<br/>Create RC tag<br/>Build & Verify]
+
+    C --> D[Upload to<br/>dist/dev]
+
+    D --> E["Community Vote<br/>⏱️ ≥72 hours<br/>✅ ≥3 binding +1"]
+
+    E --> F{Passed?}
+
+    F -- No --> G[Fix Issues<br/>Create New RC]
+    G --> C
+
+    F -- Yes --> H["Incubator Vote<br/>⏱️ ≥72 hours<br/>✅ ≥3 IPMC binding +1"]
+
+    H --> I{Passed?}
+
+    I -- No --> G
+
+    I -- Yes --> J[Promote to<br/>dist/release]
+
+    J --> K[Final Git Tag]
+
+    K --> L[Update Website<br/>Generate Changelog]
+
+    L --> M[ANNOUNCE Email]
+
+    M --> N[GitHub Release]
+
+    N --> O[Cleanup<br/>Remove old release<br/>Remove obsolete RCs]
+
+    O --> P([Done])
+```
 
 # Release Roles and Responsibilities
 
