@@ -3,39 +3,26 @@ This runbook describes the end-to-end release procedure for Apache Cloudberry (I
 ```mermaid
 flowchart LR
     A([Start])
+    A --> B[Release Discussion]
+    B --> C[Prepare RC]
+    C --> D[Upload to dist/dev]
 
-    A --> B[Release Discussion<br/>DISCUSS on dev@]
-
-    B --> C[Prepare Release Candidate<br/>Update version<br/>Create RC tag<br/>Build & Verify]
-
-    C --> D[Upload to<br/>dist/dev]
-
-    D --> E["Community Vote<br/>⏱️ ≥72 hours<br/>✅ ≥3 binding +1"]
-
+    D --> E["Community Vote<br/> ① ≥72h<br/> ② ≥3 binding +1"]
     E --> F{Passed?}
+    F -- No --> C
 
-    F -- No --> G[Fix Issues<br/>Create New RC]
-    G --> C
+    F -- Yes --> G["Incubator Vote<br/> ① ≥72h<br/> ② ≥3 IPMC binding +1"]
+    G --> H{Passed?}
+    H -- No --> C
 
-    F -- Yes --> H["Incubator Vote<br/>⏱️ ≥72 hours<br/>✅ ≥3 IPMC binding +1"]
+    H -- Yes --> I
 
-    H --> I{Passed?}
-
-    I -- No --> G
-
-    I -- Yes --> J[Promote to<br/>dist/release]
-
-    J --> K[Final Git Tag]
-
-    K --> L[Update Website<br/>Generate Changelog]
-
-    L --> M[ANNOUNCE Email]
-
-    M --> N[GitHub Release]
-
-    N --> O[Cleanup<br/>Remove old release<br/>Remove obsolete RCs]
-
-    O --> P([Done])
+    subgraph Post-release
+        direction TB
+        I[Publish Release<br/>Promote to dist/release]
+        I --> J[Post-release Tasks<br/>Git Tag · Website · ANNOUNCE<br/>GitHub Release · Cleanup]
+        J --> K([Done])
+    end
 ```
 
 # Release Roles and Responsibilities
