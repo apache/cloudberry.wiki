@@ -413,7 +413,7 @@ announcement soon.
 
 # Publish the approved release
 
-Maybe we have a few release candidates for release. We need to promote only the voted RC (release candidate) directory after the incubator vote has passed.
+Maybe we have a few candidates for a release, only the final release candidate that has been approved by the Incubator PMC should be promoted to the official release.
 
 ```
 svn mv https://dist.apache.org/repos/dist/dev/incubator/cloudberry/x.x.0-incubating-rc1 https://dist.apache.org/repos/dist/release/incubator/cloudberry/x.x.0-incubating -m "Promote Apache Cloudberry (Incubating) x.x.0-rc1 to x.x.0 after IPMC vote passed"
@@ -528,12 +528,11 @@ Convenience binaries are now available in the **Assets** section of this page. A
 
 5. Publish the release.
 
-
 # Follow-ups
 
 ## Remove the old release
 
-Once we have a new version final release, then we can remove the old releases if any. We only need the latest release in the `/dist/release/incubator/cloudberry`, and older releases will be available through the Apache archive.
+Once we have a new version final release, then we can remove the old releases. We only need the latest release in the `/dist/release/incubator/cloudberry`, and older releases will be available through the Apache archive.
 
 For example, we have the 2.1.0 as the latest release, then we can remove the 2.0.0:
 
@@ -541,8 +540,24 @@ For example, we have the 2.1.0 as the latest release, then we can remove the 2.0
 svn del -m "Archiving release 2.0.0" https://dist.apache.org/repos/dist/release/incubator/cloudberry/2.0.0-incubating/
 ```
 
-## Remove the old RCs
+## Remove the old RCs (Optional)
 
+After a successful release, we also should remove obsolete release candidate (RC) artifacts from the `dist/dev/incubator/cloudberry`.
+
+Other RCs created during the voting process (for example, `rc1`, `rc2`, etc.) are no longer needed after the final release is published and should be removed to keep the release staging area clean.
+
+Before removing old RCs, make sure:
+
+- The final release has been successfully published to `dist/release`.
+- No ongoing vote is using the RC artifacts.
+- The RC directories to be removed are obsolete.
+
+For example, if `x.x.0-incubating-rc2` was the approved release candidate and has already been promoted, we can remove the previous RC:
+
+```bash
+svn del https://dist.apache.org/repos/dist/dev/incubator/cloudberry/x.x.0-incubating-rc1 \
+  -m "Remove obsolete RC for Apache Cloudberry x.x.0-incubating"
+```
 
 ## Publish an announcement blog post
 
