@@ -577,8 +577,7 @@ Before removing old RCs, make sure:
 For example, if `x.x.0-incubating-rc2` was the approved release candidate and has already been promoted, we can remove the previous RC:
 
 ```bash
-svn del https://dist.apache.org/repos/dist/dev/incubator/cloudberry/x.x.0-incubating-rc1 \
-  -m "Remove obsolete RC for Apache Cloudberry x.x.0-incubating"
+svn del -m "Removing outdated release x.x.0 rc1" https://dist.apache.org/repos/dist/dev/incubator/cloudberry/x.x.0-incubating-rc1/
 ```
 
 ## Publish an announcement blog post
