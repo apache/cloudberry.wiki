@@ -463,6 +463,7 @@ We need to update the release page on the website: https://github.com/apache/clo
 
 ## Announce the new Release
 
+- From:  `YourApacheID@apache.org` (_Ensure that the email is sent from an `@apache.org` address, as required._)
 - to:	`announce@apache.org`
 - cc:	`general@incubator.apache.org`, `dev@cloudberry.apache.org`
 - subject: `[ANNOUNCE] Apache Cloudberry (Incubating) x.x.0 released`
