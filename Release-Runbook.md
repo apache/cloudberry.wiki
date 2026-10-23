@@ -190,6 +190,7 @@ It's recommended you build the cloudberry core, cloudberry-backup and cloudberry
   - Verify individually: `sha512sum -c apache-cloudberry-x.x.0-incubating-src.tar.gz.sha512`
   - Verify all at once: `for i in *.tar.gz; do echo "Checking $i"; sha512sum -c $i.sha512; done`
 - Run Apache RAT check to verify source license headers: `mvn apache-rat:check`
+- (**Optional but recommended**) Run the `Release Check` with LLM skill: https://github.com/apache/incubator/tree/master/tools/skills/releasecheck
 
 ## Upload to the `dist/dev/incubator/cloudberry`
 
