@@ -25,6 +25,9 @@ flowchart LR
     end
 ```
 
+> [!NOTE]
+> Now the latest Incubator Cookbook explicitly allows a podling to run its PPMC release vote and Incubator PMC (IPMC) vote at the same time, at the podling’s discretion, rather than having to run them sequentially. The two vote threads should link to each other so that reviewers can follow both. See: https://lists.apache.org/thread/1hdsvbqdw1ft80j3jgl3tpzw5jyj8nqp
+
 # Release Roles and Responsibilities
 
 The Release Manager (RM) is responsible for coordinating the release process, including preparing release candidates, managing votes, publishing approved artifacts, and sending release announcements.
