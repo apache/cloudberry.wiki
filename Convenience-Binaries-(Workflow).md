@@ -64,6 +64,7 @@ sudo apt --fix-broken install -y ./apache-cloudberry-db-incubating-x.x.0-1-ubunt
 
 ```
 su - gpadmin
+sudo chown -R gpadmin:gpadmin /usr/local/cloudberry-db*
 source /usr/local/cloudberry-db/cloudberry-env.sh
 ```
 
@@ -139,8 +140,9 @@ You can continue following the above Cloudberry test so that you can have a basi
 ```
 export JAVA_HOME=/usr/lib/jvm/java-11-openjdk 
 export PXF_HOME=/usr/local/cloudberry-pxf 
-export PXF_BASE={HOME}/pxf-base 
-export PATH=/usr/local/cloudberry-pxf/bin:PATH
+export PXF_BASE=${HOME}/pxf-base 
+chown -R gpadmin:gpadmin "${PXF_HOME}"
+export PATH=/usr/local/cloudberry-pxf/bin:$PATH
 
 pxf version
 pxf prepare
