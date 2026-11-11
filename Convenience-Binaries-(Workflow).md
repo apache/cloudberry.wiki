@@ -158,6 +158,6 @@ pxf restart
 Upload the package files and their signature and checksum files (`RPM/DEB` + `.asc` + `.sha512`) to the GitHub Release pages. Also, please remember to update the information on the [download page](https://cloudberry.apache.org/releases/) on the Cloudberry site.
 
 >[!NOTE]
-> When you archive the files to `.tar.gz`, please use command line tools in macOS. Otherwise, Linux users may face warnings when unarchiving files in the terminal, which doesn't affect functionality but can cause confusion:
+> When you archive the files to `.tar.gz`, please use GNU tar command in macOS. Otherwise, Linux users may face warnings when unarchiving files in the terminal, which doesn't affect functionality but can cause confusion:
 > 
-> `tar -czvf archive.tar.gz file1.txt file2.txt`
+> `gtar -czvf archive.tar.gz file1.txt file2.txt`
